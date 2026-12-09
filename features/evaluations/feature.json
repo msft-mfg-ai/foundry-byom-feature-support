@@ -1,14 +1,14 @@
 {
   "slug": "evaluations",
   "category": "quality",
-  "name": "Evaluations \u2014 legacy SDK judge route",
-  "summary": "Recorded local SDK URL failure, not a general restriction on BYOM evaluation judges.",
-  "description": "`test.py` uses `azure-ai-evaluation.RelevanceEvaluator` with `AzureOpenAIModelConfiguration`, which constructs a direct deployment URL. This is separate from Foundry's documented cloud evaluation API, where connected judges use `initialization_parameters.model='{connection}/{deployment}'`.",
+  "name": "Evaluations",
+  "summary": "Local and cloud evaluation judges can use gateway-connected models.",
+  "description": "`azure-ai-evaluation>=1.18.2` accepts `model_config={'byo_model': '{connection}/{deployment}', 'project_endpoint': '...'}` for local judge evaluators. Cloud registry-evaluator jobs also accept a gateway-prefixed `initialization_parameters.deployment_name`. The current OpenAI-compatible cloud evaluation guide uses `initialization_parameters.model` for built-in evaluators.",
   "pm": "TBD",
-  "support_status": "not_supported",
-  "implementation_status": "tbd",
+  "support_status": "supported",
+  "implementation_status": "preview",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/observability/how-to/evaluate-admin-connected-models#use-a-connected-model-as-an-evaluator-judge-model",
-  "notes": "Documentation checked on 2026-12-08. Microsoft explicitly supports connected models as cloud evaluation judges in preview, using `initialization_parameters.model`. The connected deployment must expose Chat Completions; availability can vary by region. Foundry resolves gateway authentication from the connection, so evaluation requests do not need gateway URLs or credentials.\n\nThis card's unsupported result is limited to the captured local SDK route:\n\n> Verified on `ai-foundry-63fhh7glaqhvw` with `azure-ai-evaluation`: the SDK constructs `/openai/deployments/{apim-conn}/{model}/chat/completions`, which Foundry does not route, returning `400 'API version not supported'`.\n\n[Quality rubrics](#rubric-quality-evaluation) and [conversation coherence](#conversation-evaluation) have separately passed through the cloud evaluation API with a connected judge. That success does not make this older direct-deployment URL valid. Set `EVAL_JUDGE_MODEL` to run the legacy-route probe.",
-  "sample_url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples/evaluations"
+  "notes": "The existing live verification with `azure-ai-evaluation==1.18.5` used a public Foundry project and APIM gateway. Local `RelevanceEvaluator` with `model_config={'byo_model': '{connection}/gpt-5-mini', 'project_endpoint': project_endpoint}` returned `relevance_score: 4.0` and `relevance_result: 'pass'`.\n\nA cloud-submitted job using `ProjectsClient.evaluations.create(...)`, registry evaluator `builtin.relevance/versions/12`, and `init_params={'deployment_name': '{connection}/gpt-5-mini'}` completed with `relevance.relevance_score: 4` and `relevance.relevance_passed: 1`. `test.py` covers these local and cloud paths.\n\nThe old `AzureOpenAIModelConfiguration(azure_deployment='{connection}/{deployment}')` form still constructed `/openai/deployments/{connection}/{deployment}/chat/completions` and failed:\n\n> 400 'API version not supported'\n\nThat failure is not a general restriction on BYOM judges. The SDK's BYOM configuration was introduced in 1.18.2; use the plain dictionary rather than its private configuration type.\n\nDocumentation checked on 2026-12-09 explicitly supports connected cloud judges in preview, requires Chat Completions, and notes regional availability. Foundry resolves gateway authentication from the connection. [Quality rubrics](#rubric-quality-evaluation) and [conversation coherence](#conversation-evaluation) also passed the newer cloud API probes on December 8. None of these public-environment results revalidates private networking.",
+  "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/evaluation/azure-ai-evaluation/azure/ai/evaluation/_byo_judge.py"
 }

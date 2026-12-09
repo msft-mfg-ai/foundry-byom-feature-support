@@ -1,13 +1,13 @@
 {
   "slug": "assistants-v2",
   "category": "agents",
-  "name": "Assistants API v2 (beta)",
-  "summary": "Gateway routing for the default model and run-level model overrides in Assistants v2.",
-  "description": "The Assistants v2 beta API sets a default `model` on `POST /v1/assistants` or `PATCH /v1/assistants/{id}`. Runs can override it on `POST /v1/threads/{thread_id}/runs` or `POST /v1/threads/runs`. BYOM would require these fields to accept `{connection}/{deployment}`.",
+  "name": "Assistants API v2 (beta, deprecated)",
+  "summary": "Deprecated in favor of Responses and Conversations; OpenAI's announced shutdown date was August 26, 2026.",
+  "description": "The Assistants v2 beta API sets a default `model` when creating an assistant and allows run-level model overrides. BYOM would require those fields to accept `{connection}/{deployment}`. OpenAI announced deprecation on August 26, 2025, with a shutdown date of August 26, 2026; see the [Assistants migration guide](https://developers.openai.com/api/docs/assistants/migration).",
   "pm": "TBD",
   "support_status": "not_supported",
   "implementation_status": "tbd",
-  "azure_docs": "https://developers.openai.com/api/reference/resources/beta/subresources/assistants/methods/create",
-  "notes": "Not yet tested against Foundry with a captured server response. `test.py` contains the assistant-creation and run calls. API reference: https://developers.openai.com/api/reference/resources/beta/subresources/assistants/methods/create.\n\nFor Foundry Prompt Agents, see `prompt-agents-static` and `prompt-agents-dynamic`.",
+  "azure_docs": "https://developers.openai.com/api/docs/assistants/migration",
+  "notes": "Not recommended for new BYOM work. The published shutdown date has passed; this entry does not claim that Foundry's legacy endpoint was retested after that date. No captured Foundry server response establishes routing support.\n\n`test.py` contains the legacy create-assistant and run calls. Use [Responses](#responses-direct) or Foundry [static](#prompt-agents-static) and [dynamic](#prompt-agents-dynamic) Prompt Agents for the current model-routing workflows.",
   "test_file": "test.py"
 }

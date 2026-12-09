@@ -2,13 +2,13 @@
   "slug": "agent-evaluators",
   "category": "quality",
   "name": "Agent evaluators (IntentResolution / TaskAdherence / ToolCallAccuracy)",
-  "summary": "Agent-quality evaluators using a gateway-routed judge model.",
-  "description": "`IntentResolutionEvaluator`, `TaskAdherenceEvaluator`, `ToolCallAccuracyEvaluator`, and `ResponseCompletenessEvaluator` select their judge model through `model_config.azure_deployment`. `test.py` checks whether this field accepts `{connection}/{deployment}`.",
+  "summary": "Agent-quality scoring with a gateway-routed judge through azure-ai-evaluation.",
+  "description": "`IntentResolutionEvaluator`, `TaskAdherenceEvaluator`, `ToolCallAccuracyEvaluator`, and `ResponseCompletenessEvaluator` accept `model_config={'byo_model': '{connection}/{deployment}', 'project_endpoint': '...'}` in `azure-ai-evaluation>=1.18.2`. The SDK sends judge calls through the Foundry project Responses API instead of constructing a native deployment URL.",
   "pm": "TBD",
-  "support_status": "not_supported",
-  "implementation_status": "tbd",
+  "support_status": "supported",
+  "implementation_status": "preview",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
-  "notes": "The evaluation SDK builds a deployment URL that Foundry does not route, so the judge call fails.\n\n> `azure-ai-evaluation` constructs `/openai/deployments/{apim-conn}/{model}/chat/completions`, which Foundry does not route, so the server returns `400 'API version not supported'`.",
-  "sample_url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples/agents_evaluations"
+  "notes": "Existing live verification with `azure-ai-evaluation==1.18.5` used a public Foundry project and APIM gateway. `IntentResolutionEvaluator(model_config={'byo_model': '{connection}/gpt-5-mini', 'project_endpoint': project_endpoint})` returned `intent_resolution_score: 3.0` and `intent_resolution_result: 'pass'`. See `test.py` for the configured evaluator probes.\n\nThe supported configuration is a plain dictionary containing both `byo_model` and `project_endpoint`. The old `AzureOpenAIModelConfiguration(azure_deployment='{connection}/{deployment}')` path still constructed a native deployment URL and failed:\n\n> 400 'API version not supported'\n\nSee [Evaluations](#evaluations) for the local and cloud judge configurations. Set `EVAL_JUDGE_MODEL` to run. These results do not verify private-network routing.",
+  "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/evaluation/azure-ai-evaluation/azure/ai/evaluation/_byo_judge.py"
 }

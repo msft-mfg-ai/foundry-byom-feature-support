@@ -3,10 +3,10 @@
   "category": "infrastructure",
   "name": "Private Foundry endpoint",
   "summary": "A Foundry project reached through a private endpoint with public access disabled.",
-  "description": "Azure AI Foundry Private Link provides a private IP for the project data-plane endpoint. In this test environment, public network access is disabled and BYOM tests call Foundry from inside the VNet.",
+  "description": "Azure AI Foundry Private Link provides a private IP for the project data-plane endpoint. The recorded private-environment tests called Foundry from inside the VNet while public network access was disabled.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "ga",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/how-to/configure-private-link",
-  "notes": "Feature tests reached the Foundry project from the private VNet while the account's public network access was disabled. These calls confirm private endpoint reachability; there is no separate test for this entry.\n\nDocumentation: https://learn.microsoft.com/azure/foundry/how-to/configure-private-link."
+  "notes": "Earlier feature tests reached the Foundry project from the private VNet while the account's public network access was disabled. These calls confirm private endpoint reachability; there is no separate test for this entry. The December development-environment retests used a different, public project and do not revalidate this topology.\n\nThe networking screenshot was captured on a separate, disposable account with public access enabled. It illustrates the portal setting, not the private account used for the earlier reachability checks.\n\nDocumentation: https://learn.microsoft.com/azure/foundry/how-to/configure-private-link."
 }

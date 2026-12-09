@@ -2,11 +2,11 @@
   "slug": "publish-to-teams",
   "category": "infrastructure",
   "name": "Publish to Teams",
-  "summary": "Publish a Prompt Agent with a gateway-routed model as a Microsoft Teams app.",
-  "description": "Foundry can package an agent as a Microsoft Teams app. BYOM support would allow the published agent to keep `model='{connection}/{deployment}'` rather than use a local model deployment.",
+  "summary": "The publish dialog accepts a BYOM agent; a chat turn in the published Teams app remains unverified.",
+  "description": "Foundry can package an agent as a Microsoft Teams app. The portal offers the publish flow for a Prompt Agent with `model='{connection}/{deployment}'`; the recorded check did not run a conversation in the published app.",
   "pm": "TBD",
-  "support_status": "not_confirmed",
-  "implementation_status": "tbd",
+  "support_status": "partial",
+  "implementation_status": "preview",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot",
-  "notes": "BYOM publishing is not yet confirmed. Checks have been manual; there is no scripted test for this entry. Publishing documentation: https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot.\n\nKnown limitation: the SharePoint OBO tool does not work when the agent is published to Teams."
+  "notes": "The recorded manual portal check opened the Publish menu on a BYOM Prompt Agent and offered Teams and Microsoft 365 Copilot without a BYOM-specific blocking tooltip. Account networking still gated access to the flow. This verifies the dialog, not a completed publishing operation or an end-to-end Teams chat.\n\nThe SharePoint OBO tool does not work when the agent is published to Teams. The publish-dialog screenshot was withheld because it exposed a real connection name; it is not included in the site."
 }

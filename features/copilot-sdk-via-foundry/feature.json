@@ -3,12 +3,12 @@
   "category": "endpoints",
   "name": "GitHub Copilot SDK \u2014 via Foundry project endpoint",
   "summary": "Copilot SDK BYOK requests through the Foundry project endpoint with a gateway-prefixed model.",
-  "description": "The Copilot SDK supports BYOK with OpenAI-compatible endpoints. `test.py` uses the GitHub Copilot SDK v1 integration with `{project_endpoint}/openai/v1/` and `model='{connection}/{deployment}'`. This is application-managed SDK hosting, not Foundry's [managed Copilot harness](#prompt-agent-copilot-harness), which explicitly excludes BYOM. The [current Microsoft Copilot SDK v2](https://github.com/microsoft/copilot-sdk/blob/main/README.md) has a different runtime; it has not been tested here.",
+  "description": "The GitHub Copilot SDK uses `{project_endpoint}/openai/v1/`, `wire_api='responses'`, and `wire_model='{connection}/{deployment}'` to route BYOK requests through Foundry to APIM. A `bearer_token_provider` backed by `DefaultAzureCredential` refreshes Entra authentication. This is application-managed SDK hosting, not Foundry's [managed Copilot harness](#prompt-agent-copilot-harness), which excludes BYOM. The separate [Microsoft Copilot SDK v2](https://github.com/microsoft/copilot-sdk/blob/main/README.md) runtime has not been tested here.",
   "pm": "TBD",
-  "support_status": "not_confirmed",
-  "implementation_status": "tbd",
+  "support_status": "supported",
+  "implementation_status": "preview",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-auth",
-  "notes": "Not yet verified end-to-end against Foundry. Authentication documentation: https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-auth. BYOK sample: https://github.com/github/copilot-sdk/blob/main/docs/auth/byok.md.\n\nUse the project URL `https://<account>.services.ai.azure.com/api/projects/<project>/openai/v1/` with `wire_api: 'responses'`. The account-level URL in the BYOK sample cannot resolve Foundry connections and returns 404 for BYOM prefixes. Entra authentication also needs token refresh; the test uses `bearer_token_provider` rather than a fixed token.",
+  "notes": "Existing scheduled CI verification ran a real Copilot session against `{project_endpoint}/openai/v1/` with `wire_model='{connection}/{deployment}'` and returned a non-empty assistant response. It was not an environment-variable skip. See the `feature-copilot-sdk-via-foundry.yml` run history for the recorded result.\n\nUse the project URL `https://<account>.services.ai.azure.com/api/projects/<project>/openai/v1/` with `wire_api='responses'`. The account-level Azure OpenAI URL in the BYOK sample cannot resolve Foundry connections and returns 404 for BYOM prefixes. The test uses `bearer_token_provider` rather than a fixed token.",
   "test_file": "test.py",
   "sample_url": "https://github.com/github/copilot-sdk/blob/main/docs/auth/byok.md"
 }

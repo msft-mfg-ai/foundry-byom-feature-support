@@ -8,8 +8,7 @@
   "support_status": "not_supported",
   "implementation_status": "tbd",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/memory-usage",
-  "notes": "On 2026-07-20, memory-store creation returned `bad_request` for `MemoryStoreDefaultDefinition.chat_model='{connection}/{deployment}'`:\n\n> Chat model deployment 'apim-3swd46vd3j22a-openai-s-for-ai-project-3swd46vd3j22a-1/gpt-4o-mini' was not found.\n\nThe memory store requires local Foundry chat and embedding deployments. Routing the agent's model through APIM does not route these store models.\n\nMemory is absent from Microsoft's BYOM-supported tool list: https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#supported-configurations.",
+  "notes": "On 2026-07-20, memory-store creation returned `bad_request` for `MemoryStoreDefaultDefinition.chat_model='{connection}/{deployment}'`. The connection name is redacted in this captured response:\n\n> Chat model deployment '{apim-conn}/gpt-4o-mini' was not found.\n\nThe memory store requires local Foundry chat and embedding deployments. Routing the agent's model through APIM does not route these store models. The [current BYOM guide](https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#review-supported-configurations-and-limitations) also excludes agent memory.",
   "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_memory_search.py",
   "test_file": "test.py"
 }
-
