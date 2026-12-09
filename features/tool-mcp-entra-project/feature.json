@@ -2,13 +2,13 @@
   "slug": "tool-mcp-entra-project",
   "category": "tools",
   "name": "Tool \u2014 MCP with project Entra identity",
-  "summary": "MCPTool with authType='AgenticIdentity' (project identity) on a BYOM-routed agent.",
-  "description": "An MCP tool with project managed identity authenticates to an MCP server using the Foundry project's identity while the Prompt Agent's orchestrator model is BYOM-routed. This supports gateway-backed agents calling enterprise MCP tools without per-agent credentials.",
+  "summary": "MCP authentication using the Foundry project's Entra identity; not yet confirmed.",
+  "description": "`MCPTool` can authenticate to a server using the Foundry project's managed identity. `test.py` checks that authentication mode while the Prompt Agent's model is routed through APIM.",
   "pm": "TBD",
   "support_status": "not_confirmed",
   "implementation_status": "tbd",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/mcp-authentication",
   "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_mcp_with_project_connection.py",
-  "notes": "Not yet confirmed against Foundry for project managed-identity MCP auth. Docs: https://learn.microsoft.com/azure/foundry/agents/how-to/mcp-authentication. See `test.py` for the `MCP_SERVER_URL` probe.\n\nMCP is on the official BYOM-supported tools list, but this identity mode still needs a live server configured in the canary environment."
+  "notes": "This identity mode has not yet been confirmed against Foundry. The test requires `MCP_SERVER_URL` and a server configured to accept the project's identity.\n\nMCP is included in Microsoft's BYOM-supported tool list, but that does not verify each authentication mode. Documentation: https://learn.microsoft.com/azure/foundry/agents/how-to/mcp-authentication."
 }

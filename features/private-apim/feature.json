@@ -2,11 +2,11 @@
   "slug": "private-apim",
   "category": "infrastructure",
   "name": "Private APIM AI Gateway",
-  "summary": "APIM (AI Gateway) instance exposed via Private Endpoint.",
-  "description": "APIM private endpoint routing puts the AI Gateway behind private DNS and TLS while Foundry forwards BYOM model calls to it. This confirms users can keep the gateway private and still route `{connection}/{deployment}` traffic from a private Foundry project.",
+  "summary": "An APIM AI Gateway reached through a private endpoint.",
+  "description": "An APIM private endpoint provides private inbound access to the gateway. The recorded tests use private DNS, TLS, and VNet-connected clients. Foundry's managed connected-model inference route is a separate network boundary; private access from a runner or Hosted Agent does not establish that route.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "ga",
   "azure_docs": "https://learn.microsoft.com/azure/api-management/private-endpoint",
-  "notes": "Verified end-to-end through the private APIM endpoint. Docs: https://learn.microsoft.com/azure/api-management/private-endpoint.\n\nThe validation is implicit in the live feature tests that route through APIM from the private VNet."
+  "notes": "The feature tests that call APIM from the private VNet confirmed gateway reachability through its private endpoint. There is no separate networking test for this entry.\n\nDocumentation reviewed on 2026-12-08 adds an important distinction: the [BYOM networking guide](https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#configure-private-ai-gateway-networking) says connected-model inference originates from the managed Agent Service inference plane, not the delegated agent subnet. A Capability Host alone does not proxy that inference through the subnet. The gateway needs an ingress route reachable from the managed inference plane, plus its own authorized route to the backend.\n\nThe [cross-region BYOM sample](https://github.com/microsoft-foundry/foundry-samples/tree/main/infrastructure/infrastructure-setup-bicep/16-private-network-standard-agent-apim-setup/extensions/byom-cross-region) documents that boundary. Its topology has not been independently redeployed during this research."
 }

@@ -1,0 +1,13 @@
+{
+  "slug": "assert-policy-evaluation",
+  "category": "quality",
+  "name": "ASSERT policy-driven evaluation",
+  "summary": "Generate and score behavior-specific tests from a written specification, outside the managed Foundry evaluation API.",
+  "description": "ASSERT turns behavioral requirements into single-turn and multi-turn test cases and scores target behavior with an LLM judge. It supports model endpoints, callable agent wrappers, and OpenTelemetry traces. The open-source harness is separate from Foundry's managed rubric and evaluation-rule services.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "azure_docs": "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-build-2026/",
+  "sample_url": "https://github.com/responsibleai/ASSERT/blob/main/docs/targets/callable.md",
+  "notes": "The Microsoft announcement, official Build demo, and ASSERT repository were reviewed on 2026-12-08. Not yet tested against Foundry through an APIM BYOM connection.\n\nA callable target could wrap the existing Foundry Responses client. That would verify only the target call; test generation and judging have separate model configuration and must also meet any gateway and data-handling requirements.\n\nThe current source is [responsibleai/ASSERT](https://github.com/responsibleai/ASSERT); older `microsoft/ASSERT` links redirect there. The [Build demo](https://github.com/microsoft-foundry/build-2026-demos/tree/main/agent-guardrails-and-controls/assert) describes policy-based testing across agent frameworks."
+}

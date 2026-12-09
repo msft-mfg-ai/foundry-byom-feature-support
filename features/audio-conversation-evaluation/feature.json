@@ -1,0 +1,13 @@
+{
+  "slug": "audio-conversation-evaluation",
+  "category": "quality",
+  "name": "Recorded voice conversation evaluation",
+  "summary": "Score whole audio recordings with audio-specific evaluators and a gpt-realtime judge.",
+  "description": "Audio evaluators such as `builtin.task_completion_audio` read recordings through `conversation_artifacts.audio` and score complete conversations. They evaluate the recording itself rather than a required transcript. The judge deployment is separate from the agent or model that produced the audio.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/observability/how-to/cloud-evaluation-audio-conversations",
+  "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_audio_conversation_evaluation.py",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry with a gateway-prefixed audio judge. The documented judge must be an Azure OpenAI deployment from the `gpt-realtime` family; the guide does not establish APIM BYOM support for that field.\n\nRecordings are registered as a folder dataset and referenced by a separate JSONL dataset. Use `evaluation_level='conversation'`, omit evaluator `data_mapping` for the audio input, and verify that each recording received a numeric score.\n\nEvaluating an existing recording is separate from routing a live Realtime audio session through the gateway."
+}

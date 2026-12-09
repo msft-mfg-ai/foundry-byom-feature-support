@@ -2,12 +2,12 @@
   "slug": "foundry-indexes",
   "category": "tools",
   "name": "Foundry Indexes",
-  "summary": "project.indexes.create_or_update registers an Azure AI Search index as a project-level resource, queried from a BYOM-routed agent via AzureAISearchTool.",
-  "description": "`project.indexes.create_or_update(AzureAISearchIndex(...))` registers an Azure AI Search index for use by Foundry agents, and `AzureAISearchTool` lets a BYOM-routed Prompt Agent query that index. This solves retrieval over a customer's search index while the agent's orchestrator model is routed through APIM AI Gateway.",
+  "summary": "Register an Azure AI Search index in Foundry and query it from a BYOM Prompt Agent.",
+  "description": "`project.indexes.create_or_update(AzureAISearchIndex(...))` registers a search index as a project resource. `test.py` queries it with `AzureAISearchTool` on a Prompt Agent whose model is routed through APIM.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "preview",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search",
-  "notes": "Verified end-to-end via `AzureAISearchIndex` plus `AzureAISearchTool` on a BYOM-prefixed Prompt Agent. See `test.py`.\n\nLive proof used ai-gateway-pe-testing on 2026-07-15 with APIM-only routing, no account-local model deployments, and Basic-SKU AI Search. Supported query paths are `simple`, `semantic`, `vector`, `vector_simple_hybrid`, and `vector_semantic_hybrid`; vector and hybrid paths require an index with matching capabilities. This is the lower-level Indexes surface, not Foundry IQ Knowledge Bases (`knowledge-bases`)."
+  "notes": "Index registration and agent retrieval passed in `ai-gateway-pe-testing` on 2026-07-15, using Basic-SKU AI Search and APIM routing with no local model deployments.\n\nQuery types are `simple`, `semantic`, `vector`, `vector_simple_hybrid`, and `vector_semantic_hybrid`. Vector and hybrid queries require a suitably configured index.\n\nThis result covers `AzureAISearchIndex` and `AzureAISearchTool`, not Foundry IQ Knowledge Bases; see `knowledge-bases`."
 }

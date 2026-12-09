@@ -1,0 +1,14 @@
+{
+  "slug": "rubric-quality-evaluation",
+  "category": "quality",
+  "name": "Quality rubric evaluation",
+  "summary": "Weighted quality ratings or pass/fail checks with a separately configured judge deployment.",
+  "description": "`project.evaluators.create_version(...)` registers a quality rubric with `definition.type='rubric'` and `scoring.mode='likert'` or `'boolean'`. Evaluation runs reference its name and version through `azure_ai_evaluator` and set the judge in `initialization_parameters.deployment_name`. The [connected-model evaluation guide](https://learn.microsoft.com/azure/foundry/observability/how-to/evaluate-admin-connected-models) documents the `{connection}/{deployment}` reference and its preview, region, and Chat Completions requirements.",
+  "pm": "TBD",
+  "support_status": "supported",
+  "implementation_status": "preview",
+  "test_file": "test.py",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/quality-rubric-evaluators",
+  "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_rubric_evaluator_manual.py",
+  "notes": "Verified on 2026-12-08 in the West US 3 development project using `azure-ai-projects==2.3.0` and its `project.beta.evaluators.create_version(...)` compatibility surface. A Likert rubric with `initialization_parameters.deployment_name='{connection}/gpt-5.2'` completed and returned a numeric score. The result's judge-model field retained the full APIM connection prefix. The [Boolean rubric probe](#rubric-evaluators) also scored successfully.\n\n`test.py` follows the published registration and evaluation contract, requires an actual score for every row, and removes its evaluation and rubric version. It does not treat registration or a completed-but-unscored job as success.\n\nThe reused environment has a publicly reachable Foundry project and Basic v2 gateway. This result confirms the model-routing and scoring contract, not the original private-endpoint topology. Native Responses upstream routing was not tested.\n\nRubric generation is separate: the documented generation service takes a supported model name without a customer deployment. That model selection has not been tested through APIM."
+}

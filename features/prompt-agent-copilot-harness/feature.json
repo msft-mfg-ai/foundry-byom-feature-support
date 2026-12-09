@@ -1,0 +1,13 @@
+{
+  "slug": "prompt-agent-copilot-harness",
+  "category": "agents",
+  "name": "Prompt Agent \u2014 Microsoft Copilot harness",
+  "summary": "Foundry's managed Copilot runtime for Prompt Agents explicitly excludes BYOM.",
+  "description": "`PromptAgentDefinition(harness=MicrosoftCopilotHarness(), ...)` selects a Foundry-managed runtime for multi-step tool, skill, file, and command workflows. The resource remains a Prompt Agent. This is separate from running the Copilot SDK in application code or a Hosted Agent.",
+  "pm": "TBD",
+  "support_status": "not_supported",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/use-tools-skills-copilot-harness",
+  "sample_url": "https://learn.microsoft.com/azure/foundry/agents/how-to/use-tools-skills-copilot-harness?pivots=sdk#create-an-agent",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry with a BYOM model. The harness documentation explicitly states:\n\n> Bring your own model (BYOM) isn't currently supported with the Copilot harness.\n\nThe preview requires a new agent, a supported reasoning/tool-calling model, and `azure-ai-projects>=2.9.0` for the Python example. Harness selection cannot be changed by adding an agent version.\n\nInvocation also differs from the older Prompt Agent tests: use `project.get_openai_client(agent_name=...)`, create a conversation, and call that agent-scoped Responses endpoint. The project-level endpoint with `agent_reference` is not supported for this harness. Each call needs the conversation; `previous_response_id` is not supported.\n\nThe direct APIM results in [Copilot SDK via APIM](#copilot-sdk-via-apim-direct) do not establish BYOM support for this managed runtime."
+}

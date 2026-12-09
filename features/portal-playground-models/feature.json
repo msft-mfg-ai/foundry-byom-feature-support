@@ -2,10 +2,11 @@
   "slug": "portal-playground-models",
   "category": "ui",
   "name": "Portal \u2014 BYOM models visible in playground",
-  "summary": "BYOM-routed models do not appear in the Foundry portal's Models + endpoints page or the Chat / Agents Playground model picker.",
-  "description": "The Foundry portal playground model picker is the UI surface that lists deployments users can select for chat or agent playground runs. BYOM connections of type `ApiManagement` or `ModelGateway` work from code as `{connection}/{deployment}`, but the user problem is whether those gateway deployments are discoverable for point-and-click testing.",
+  "summary": "Current docs support connected models in the Agent Playground; the earlier missing-picker result needs rechecking.",
+  "description": "The Foundry Agent Playground can select models exposed by a connected-model connection, including gateway models and Azure AI Gateway aliases. Older Chat Playground and Connected Resources experiences use different configuration and should not be treated as the same model picker.",
   "pm": "TBD",
-  "support_status": "not_supported",
+  "support_status": "not_confirmed",
   "implementation_status": "tbd",
-  "notes": "Not yet probed with an automated portal check. Docs for AI Gateway setup: https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway.\n\nCurrent observation: `ApiManagement` and `ModelGateway` connections register and work from SDK / Responses API calls, but their deployments do not appear in the portal playground model dropdowns. This is adjacent to `portal-ui-parity-providers` but covers runtime model selection rather than connection creation."
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/connected-models#use-a-connected-model-in-an-agent",
+  "notes": "Documentation reviewed on 2026-12-08. Microsoft's current connection guide says configured models appear in the Agent Playground picker; Azure AI Gateway exposes selected aliases instead of backend registered models. The new flow has not been manually retested here, so support remains unconfirmed.\n\nEarlier manual checks found no gateway deployments in the tested portal dropdowns even though code invocation worked. That result is historical, not evidence that the current Agent Playground rejects connected models.\n\nAvailability depends on the connection configuration, endpoint protocol, selected model or alias, and rollout. See [connection creation](#portal-ui-parity-providers) and [dynamic discovery](#connection-dynamic-discovery)."
 }

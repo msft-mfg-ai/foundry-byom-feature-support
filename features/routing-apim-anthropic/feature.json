@@ -1,13 +1,13 @@
 {
   "slug": "routing-apim-anthropic",
   "category": "routing",
-  "name": "Routing \u2014 APIM fronting non-OpenAI (Anthropic, DeepSeek, \u2026)",
-  "summary": "ApiManagement (AI Gateway v2) connection routing directly to non-OpenAI providers \u2014 no custom translation policy required.",
-  "description": "An `ApiManagement` AI Gateway connection can route `{connection}/{deployment}` from a `PromptAgentDefinition.model` to non-OpenAI providers such as Anthropic Claude and DeepSeek through APIM's provider-native gateway. This lets users keep the Foundry agent surface while the upstream model is hosted outside Azure OpenAI.",
+  "name": "Routing \u2014 APIM with non-OpenAI providers",
+  "summary": "An APIM AI Gateway connection routing agent calls to non-OpenAI providers.",
+  "description": "An `ApiManagement` connection can route `PromptAgentDefinition.model='{connection}/{deployment}'` to providers such as Anthropic Claude and DeepSeek. `test.py` checks this route using the configured provider connection.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "ga",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway?tabs=api-management&pivots=foundry-portal",
-  "notes": "Verified end-to-end through APIM to Anthropic/DeepSeek-style provider backends. See `test.py`.\n\nNo OpenAI-to-Anthropic translation policy is needed because APIM AI Gateway speaks the provider API natively. This is separate from `routing-modelgateway-non-openai`; set `AI_GATEWAY_CONNECTION_ANTHROPIC` to run the provider-specific probe."
+  "notes": "Agent calls passed through APIM to the configured non-OpenAI backend. APIM's native provider support handles the API conversion; no custom OpenAI-to-Anthropic translation policy is required.\n\nSet `AI_GATEWAY_CONNECTION_ANTHROPIC` to run this test. This result is separate from the `ModelGateway` connection type in `routing-modelgateway-non-openai`."
 }

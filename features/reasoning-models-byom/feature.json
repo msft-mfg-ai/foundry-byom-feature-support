@@ -2,12 +2,12 @@
   "slug": "reasoning-models-byom",
   "category": "endpoints",
   "name": "Reasoning models via BYOM",
-  "summary": "BYOM-routed o3 / o4-mini call with reasoning_effort and max_completion_tokens forwarded.",
-  "description": "Reasoning model calls use `aoai.responses.create(model='{connection}/{deployment}', reasoning={...}, max_output_tokens=...)` or equivalent SDK fields to pass reasoning-specific parameters through APIM. This ensures users can route o-series or reasoning-capable deployments through the gateway without policies stripping required request fields.",
+  "summary": "Reasoning-model requests with reasoning settings and token limits sent through APIM.",
+  "description": "`test.py` calls a reasoning model through `aoai.responses.create(model='{connection}/{deployment}', reasoning={...}, max_output_tokens=...)`. It checks that the gateway route works with reasoning-specific request fields.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "ga",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning",
-  "notes": "Verified end-to-end for a BYOM-routed reasoning model with reasoning-specific parameters forwarded through APIM. See `test.py`.\n\nThe probe uses `REASONING_MODEL` when configured; APIM policies that strip unknown body fields can silently break `reasoning_effort` / reasoning settings or token-limit fields. Docs: https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning."
+  "notes": "The reasoning-model call passed through APIM with its reasoning settings. The test uses `REASONING_MODEL` when configured.\n\nAPIM policies must preserve reasoning and token-limit fields. Policies that remove unknown body fields can change the request without an obvious error.\n\nDocumentation: https://learn.microsoft.com/azure/foundry/openai/how-to/reasoning."
 }

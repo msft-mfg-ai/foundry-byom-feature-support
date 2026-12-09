@@ -1,13 +1,13 @@
 {
   "slug": "byom-behavior-checks",
   "category": "endpoints",
-  "name": "BYOM behavioral checks (streaming / structured / multi-turn / parity / concurrent / retry)",
-  "summary": "Cross-cutting BYOM correctness probes on the Responses API \u2014 streaming, JSON-schema structured output, multi-turn retention, static-vs-dynamic parity, concurrency, and retry-after-429.",
-  "description": "The `aoai.responses.create(model='{connection}/{deployment}', ...)` BYOM path must preserve the gateway-prefixed model across Responses API behaviors such as SSE streaming, `response_format=json_schema`, multi-turn conversations, parallel calls, and rate-limit handling. These checks protect users from regressions in common request shapes that sit below agents and tools.",
+  "name": "Responses API \u2014 BYOM behavior checks",
+  "summary": "Responses API checks for streaming, structured output, conversation history, gateway parity, concurrent calls, and rate-limit retries.",
+  "description": "`test.py` calls `aoai.responses.create(model='{connection}/{deployment}', ...)` with SSE streaming, JSON-schema output, multi-turn conversations, and parallel requests. It also compares static and dynamic gateway results and checks retry handling when APIM returns 429.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "ga",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway",
-  "notes": "Verified end-to-end across the Responses API behavior checks. See `test.py`.\n\nThe rate-limit backoff probe is best-effort because it only observes APIM throttling when the canary environment returns a 429. Docs: https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway."
+  "notes": "The Responses API behavior checks passed with a gateway-prefixed model. The retry check only verifies backoff when the test environment returns a 429; a run without throttling does not confirm that behavior.\n\nDocumentation: https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway."
 }

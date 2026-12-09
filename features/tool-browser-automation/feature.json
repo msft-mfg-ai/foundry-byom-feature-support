@@ -1,0 +1,14 @@
+{
+  "slug": "tool-browser-automation",
+  "category": "tools",
+  "name": "Tool \u2014 Browser Automation",
+  "summary": "Managed Playwright browser sessions; the probe requires a configured Browser Automation connection.",
+  "description": "`BrowserAutomationTool` uses a Playwright workspace connection to expose managed browser operations to a Prompt Agent. The service also supports reusable Toolbox connections. `test.py` requires a recorded `remote_function_call` and the page title, not just a plausible text answer.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "test_file": "test.py",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/browser-automation",
+  "sample_url": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/browser-automation-prompt-agent-quickstart",
+  "notes": "Documentation and prerequisites checked on 2026-12-08. The [BYOM guide](https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#review-supported-configurations-and-limitations) lists Browser Automation as supported. The new probe skipped because `BROWSER_AUTOMATION_PROJECT_CONNECTION_ID` is unset. Its documented SDK class also requires `azure-ai-projects>=2.8.0`; this repository remains pinned to 2.3.0. No Browser Automation success is claimed.\n\nThe [Computer Use test](#tool-computer-use) uses a different tool and cannot verify this service. Browser Automation is documented as GA, but private website access remains preview and requires a Playwright workspace's own VNet integration and delegated subnet. The browser-to-site and model-to-APIM routes must be checked separately.\n\nUse a normal Prompt Agent for BYOM verification. The Copilot-harness quickstart does not override that managed harness's BYOM exclusion."
+}

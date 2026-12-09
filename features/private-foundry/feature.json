@@ -2,11 +2,11 @@
   "slug": "private-foundry",
   "category": "infrastructure",
   "name": "Private Foundry endpoint",
-  "summary": "Foundry account/project exposed via Private Endpoint (no public network access).",
-  "description": "Azure AI Foundry Private Link makes the project data-plane endpoint resolve to a private IP and disables public network access on the Foundry account. This lets users run BYOM feature probes without exposing Foundry or APIM endpoints publicly.",
+  "summary": "A Foundry project reached through a private endpoint with public access disabled.",
+  "description": "Azure AI Foundry Private Link provides a private IP for the project data-plane endpoint. The recorded private-environment tests called Foundry from inside the VNet while public network access was disabled.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "ga",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/how-to/configure-private-link",
-  "notes": "Verified end-to-end by running the matrix from inside the private VNet against a Foundry account with public network access disabled. Docs: https://learn.microsoft.com/azure/foundry/how-to/configure-private-link.\n\nEvery passing feature test in this environment also validates private Foundry reachability.\n\nA screenshot captured for this card (`screenshots/01-networking-blade.png`) shows a *different*, disposable Foundry account with `Allow access from: All networks` selected -- that resource was intentionally left public for portal-UI screenshot capture convenience (browser automation can't reach a PE-only endpoint) and is not the private-networked resource this card's claim is verified against. Treat the screenshot as illustrating where the networking toggle lives in the portal, not as counter-evidence."
+  "notes": "Earlier feature tests reached the Foundry project from the private VNet while the account's public network access was disabled. These calls confirm private endpoint reachability; there is no separate test for this entry. The December development-environment retests used a different, public project and do not revalidate this topology.\n\nThe networking screenshot was captured on a separate, disposable account with public access enabled. It illustrates the portal setting, not the private account used for the earlier reachability checks.\n\nDocumentation: https://learn.microsoft.com/azure/foundry/how-to/configure-private-link."
 }

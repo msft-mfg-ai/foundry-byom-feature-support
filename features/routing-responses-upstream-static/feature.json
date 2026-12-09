@@ -1,0 +1,13 @@
+{
+  "slug": "routing-responses-upstream-static",
+  "category": "routing",
+  "name": "Native Responses upstream \u2014 static gateway",
+  "summary": "A documented Responses upstream option, separate from the older Chat Completions conversion route.",
+  "description": "The gateway connection wizard can expose `Use the Responses API for upstream requests`. When available and enabled, Foundry appends `/responses` to an `/openai/v1` base URL instead of converting the request to Chat Completions. Static model lists declare the available deployments in connection metadata.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#configure-the-base-url-correctly",
+  "sample_url": "https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway?tabs=api-management&pivots=foundry-portal#create-a-model-connection",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry with `AI_GATEWAY_CONNECTION_STATIC`. The docs say availability depends on the model, endpoint contract, region, and preview configuration; do not assume the option exists for every static connection.\n\nThe documented upstream URL ends in `/openai/v1/responses`, uses the model in the body, and has neither a deployment segment nor an `api-version` query parameter. A live check needs APIM request captures and tests of the Responses-specific fields that matter to the application.\n\nThe July captures in [direct Responses](#responses-direct) used a Chat Completions upstream. They do not test this newer connection option or prove native Responses behavior."
+}

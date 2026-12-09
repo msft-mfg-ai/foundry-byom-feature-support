@@ -1,0 +1,13 @@
+{
+  "slug": "agent-optimizer-hosted",
+  "category": "quality",
+  "name": "Agent Optimizer \u2014 Hosted Agents",
+  "summary": "Evaluate and improve a Hosted Agent's runtime configuration; BYOM is explicitly excluded.",
+  "description": "`azd ai agent optimize` evaluates a Hosted Agent baseline and candidate instructions, skills, function descriptions, or models. The agent loads its baseline or candidate through `azure.ai.agentserver.optimization.load_config()`. A selected candidate is applied locally and redeployed.",
+  "pm": "TBD",
+  "support_status": "not_supported",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview",
+  "sample_url": "https://learn.microsoft.com/azure/foundry/agents/how-to/optimize-agent-targets",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry with a BYOM agent. The [connected-model limitations](https://learn.microsoft.com/azure/foundry/agents/how-to/connected-models#review-limitations) exclude Agent optimization from connected-model and BYOM support. A Hosted Agent's ability to call APIM directly does not establish optimizer support.\n\nThe documented integration uses `azure-ai-agentserver-optimization`, `.agent_configs/baseline/`, and the Responses protocol. `eval.yaml` separates `agent.model`, `options.eval_model`, `options.optimization_model`, and `options.optimization_config.model_search_space`. Evaluation, optimization, and candidate models require project deployments.\n\nA successful job does not deploy its candidate. Review the configuration before `azd ai agent optimize apply --candidate ...` and `azd deploy`. Optimization runs can execute tools and incur model charges."
+}

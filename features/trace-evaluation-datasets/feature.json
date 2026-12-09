@@ -1,0 +1,13 @@
+{
+  "slug": "trace-evaluation-datasets",
+  "category": "quality",
+  "name": "Evaluation datasets from traces",
+  "summary": "Create versioned regression datasets from agent telemetry with sampling and private-content redaction.",
+  "description": "`project.datasets.begin_create_generation_job(...)` accepts `TracesDataGenerationJobSource` and `TracesDataGenerationJobConfiguration`. It selects recorded interactions from Application Insights and writes a versioned evaluation dataset. Optional task-level rubric generation adds a separate model call.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/observability/how-to/traces-to-dataset",
+  "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/datasets/sample_dataset_generation_job_traces_for_evaluation.py",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry using traces from this BYOM environment. The base trace-export example does not select a customer judge model, so it should not be confused with proof of gateway-routed evaluation.\n\nThe documented SDK minimum is `azure-ai-projects>=2.8.0`. `max_samples` enables intelligent filtering and representative sampling; omitting it disables sampling. `redact_private_content` defaults to true.\n\nThe project identity needs access to the linked Application Insights resource. Private deployments also need [evaluation network injection](#private-evaluation-networking). Generating task-level criteria additionally requires a model deployment; see [task-level rubrics](#rubric-task-level-evaluation)."
+}

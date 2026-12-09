@@ -2,11 +2,11 @@
   "slug": "routing-apim-openai",
   "category": "routing",
   "name": "Routing \u2014 APIM fronting Azure OpenAI",
-  "summary": "Baseline: ApiManagement connection where the upstream is an Azure OpenAI deployment.",
-  "description": "An `ApiManagement` AI Gateway connection fronting OpenAI-compatible deployments is the standard BYOM route for `model='{connection}/{deployment}'`. It gives agents and Responses API calls APIM load balancing, policy, private networking, and observability while preserving the Foundry project endpoint.",
+  "summary": "An APIM connection routing Foundry requests to Azure OpenAI.",
+  "description": "An `ApiManagement` connection routes `model='{connection}/{deployment}'` from the Foundry project endpoint to Azure OpenAI through APIM. Gateway policies, load balancing, networking, and logging apply to those requests.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "ga",
   "test_file": "test.py",
-  "notes": "Verified through the concrete Prompt Agent and Responses API probes rather than a separate rollup test. See `prompt-agents-static`, `responses-direct`, and `tool-*` cards for APIM OpenAI routing evidence.\n\nThis is the dependency shape most agents and tools in the matrix use."
+  "notes": "Prompt Agent and direct Responses API tests confirmed this route. See `prompt-agents-static` and `responses-direct` for the working calls and their limits.\n\nMost agent and tool tests on this page use this connection type."
 }

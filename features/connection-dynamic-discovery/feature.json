@@ -2,10 +2,11 @@
   "slug": "connection-dynamic-discovery",
   "category": "ui",
   "name": "Connection \u2014 dynamic deployment listing",
-  "summary": "Connections that declare a `modelDiscovery` endpoint and rely on runtime GET /models calls to enumerate deployments are not honored \u2014 only the static `models[]` array works today.",
-  "description": "AI Gateway connections can list deployments statically in `models[]` or dynamically through a `modelDiscovery` endpoint that Foundry calls while validating `{connection}/{deployment}`. This matters when users want APIM or ModelGateway to discover upstream model deployments without editing connection metadata for every model.",
+  "summary": "Listing deployments from a connection's modelDiscovery endpoint rather than a static models array.",
+  "description": "AI Gateway connections can declare deployments in `models[]` or use a `modelDiscovery` endpoint. Dynamic discovery avoids editing connection metadata for each deployment. This entry covers connection listing in the portal, separately from routing model calls.",
   "pm": "TBD",
-  "support_status": "not_supported",
+  "support_status": "not_confirmed",
   "implementation_status": "tbd",
-  "notes": "Not yet probed as a standalone connection-listing/UI behavior with a captured server response. Docs: https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway.\n\nSee `routing-static-vs-dynamic-discovery` and `prompt-agents-dynamic` for the concrete agent-path proof that dynamic-discovery routing works; this separate connection-listing status should be reconciled against that evidence."
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/connected-models",
+  "notes": "Documentation reviewed on 2026-12-08. The current connection wizard documents static selection or discovery where the source supports it, followed by model selection in the Agent Playground. This portal behavior has not been tested separately in this environment. There is no captured rejection that supports the previous not-supported classification.\n\nDynamic-discovery routing works for the recorded agent calls; see [dynamic Prompt Agents](#prompt-agents-dynamic) and [static versus dynamic discovery](#routing-static-vs-dynamic-discovery). That result does not confirm portal deployment listing, resource-scope project assignment, or protocol support for every discovered model."
 }

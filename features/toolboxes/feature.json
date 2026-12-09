@@ -2,13 +2,13 @@
   "slug": "toolboxes",
   "category": "tools",
   "name": "Toolboxes",
-  "summary": "Foundry Toolbox versioned MCP endpoint consumed by a BYOM-routed Prompt Agent via MCPTool.",
-  "description": "`project.toolboxes.create_version(...)` creates a Toolbox version, and a Prompt Agent can invoke it through an `MCPTool` pointed at the toolbox MCP endpoint. This lets users package tools behind MCP while the agent's orchestrator model remains `{connection}/{deployment}`.",
+  "summary": "A versioned Foundry Toolbox called through MCP by a BYOM Prompt Agent.",
+  "description": "`project.toolboxes.create_version(...)` creates a Toolbox version with an MCP endpoint. `test.py` attaches that endpoint through `MCPTool` to a Prompt Agent with `model='{connection}/{deployment}'`.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "preview",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/ai/foundry/agents/how-to/tools/toolbox",
-  "notes": "Verified end-to-end with the current Toolbox-through-MCP pattern. See `test.py`.\n\nLive proof used `project.toolboxes.create_version(tools=[ToolboxSearchPreviewToolboxTool()])` and an `MCPTool` pointed at `{project_endpoint}/toolboxes/{name}/versions/{version}/mcp?api-version=v1` with an AAD bearer; the BYOM-prefixed Prompt Agent invoked `tool_search`. Historical note: SDK 2.2.0 exposed `ToolboxSearchPreviewTool` for direct agent attachment, and that path is rejected under BYOM with `The following tools are not supported with BYO model: toolbox_search_preview`; in SDK 2.3.0 the toolbox is wrapped behind MCP, and MCP is BYOM-supported. Reference sample: https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_toolbox_skill.py.",
+  "notes": "The BYOM agent invoked `tool_search` through the Toolbox MCP endpoint. The working setup used `project.toolboxes.create_version(tools=[ToolboxSearchPreviewToolboxTool()])`, an `MCPTool` targeting `{project_endpoint}/toolboxes/{name}/versions/{version}/mcp?api-version=v1`, and an Entra bearer token.\n\nThe older SDK 2.2.0 path attached `ToolboxSearchPreviewTool` directly to the agent and was rejected:\n\n> The following tools are not supported with BYO model: toolbox_search_preview\n\nThe tested SDK 2.3.0 path exposes the Toolbox through MCP instead. Sample: https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_toolbox_skill.py.",
   "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_toolbox_skill.py"
 }

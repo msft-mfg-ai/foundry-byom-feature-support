@@ -188,6 +188,30 @@ azd up
 Keys not present in your `.env` are skipped — tests that need them will
 `::warning::` and skip in CI, exactly like they do locally.
 
+### New evaluation and retrieval probes
+
+The rubric and conversation probes use `EVAL_JUDGE_MODEL` with the static
+gateway prefix. They require a completed run and numeric scores for every
+configured evaluator; creating a run is not a passing result. Safety rubrics
+instead score BYOM-produced text with Microsoft's managed judge.
+
+Additional `byom` environment variables:
+
+| Variable | Required setup |
+| --- | --- |
+| `AZURE_AI_SEARCH_ENDPOINT` | Search service endpoint for knowledge-base probes. |
+| `FOUNDRY_IQ_MCP_URL` | Actual Search `/knowledgebases/{name}/mcp` endpoint, not a generic Microsoft MCP URL. |
+| `FOUNDRY_IQ_PROJECT_CONNECTION_ID` | Preconfigured `RemoteTool` connection for that endpoint and its authentication. |
+| `FOUNDRY_IQ_TEST_QUERY`, `FOUNDRY_IQ_EXPECTED_TEXT` | A question and expected fact from synthetic test content. |
+| `KNOWLEDGE_BASE_APIM_NAME` | Existing test knowledge base configured with `openAICompatible` using Search `2026-11-01-preview`. |
+| `BROWSER_AUTOMATION_PROJECT_CONNECTION_ID` | Preconfigured Playwright Browser Automation connection; the probe requires SDK 2.8 or later. |
+
+Foundry IQ's new APIM-compatible model contract is separate from Foundry's
+`{connection}/{deployment}` naming. Its documented support is limited to
+APIM Premium v2 and excludes APIM AI gateway features. See the
+[Search APIM requirements](https://learn.microsoft.com/azure/search/search-how-to-configure-azure-openai-api-management)
+before interpreting a result as supported private routing.
+
 ### Trigger the matrix
 
 | Workflow | Purpose |

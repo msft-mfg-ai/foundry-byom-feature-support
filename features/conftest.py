@@ -83,6 +83,7 @@ def require_env():
     def _require(name: str) -> str:
         val = os.environ.get(name)
         if not val:
+            print(f"::warning::{name} not set; skipping optional feature probe")
             pytest.skip(f"{name} not set; skipping")
         return val
 

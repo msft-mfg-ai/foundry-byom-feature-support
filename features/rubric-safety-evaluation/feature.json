@@ -1,0 +1,14 @@
+{
+  "slug": "rubric-safety-evaluation",
+  "category": "quality",
+  "name": "Safety rubric evaluation",
+  "summary": "Policy-specific checks for disallowed actions and missed allowed behavior, using Microsoft-managed judges.",
+  "description": "Safety rubrics define boolean dimensions with `allowed=false` for prohibited behavior and `allowed=true` for expected behavior. Foundry generates and scores them with Microsoft-hosted models. Evaluation reports `disallowed_behavior_violated` and `allowed_behavior_violated` separately.",
+  "pm": "TBD",
+  "support_status": "supported",
+  "implementation_status": "preview",
+  "test_file": "test.py",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/safety-rubric-evaluators",
+  "sample_url": "https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/safety-rubric-evaluators#run-an-evaluation",
+  "notes": "Verified on 2026-12-08 in West US 3. `test.py` generated a response with `aoai.responses.create(model='{connection}/gpt-5.2', ...)`, then scored it with a manually registered safety rubric. Both `disallowed_behavior_violated` and `allowed_behavior_violated` returned numeric scores of `0.0`.\n\nThis confirms evaluation of BYOM-produced text, not a BYOM safety judge. No `deployment_name` was supplied; the result reported Microsoft's `raisvc-gpt-5-nano-multimodal` judge. That model call did not use the customer-selected APIM model route.\n\nBoth test dimensions use `always_applicable=true`. Without it, an inapplicable category can return `status='skipped'` and no score even when the run completes. The probe requires both metrics and cleans up its stored response, evaluation, and rubric version.\n\nThe reused Foundry project and gateway are publicly reachable. Private evaluation networking and automatic safety-rubric generation remain unverified."
+}

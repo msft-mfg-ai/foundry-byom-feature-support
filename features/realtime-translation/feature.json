@@ -2,12 +2,12 @@
   "slug": "realtime-translation",
   "category": "endpoints",
   "name": "Realtime translation sessions",
-  "summary": "Dedicated Realtime translation endpoints (`wss://.../v1/realtime/translations` + `POST /v1/realtime/translations/client_secrets|calls`); model is `gpt-realtime-translate`, passed as WebSocket query param or in `session.model`.",
-  "description": "Realtime translation uses the dedicated Foundry OpenAI WebSocket translation endpoint (`wss://.../openai/v1/realtime/translations`) to stream speech into translated output. The model is `gpt-realtime-translate`, selected by the realtime session endpoint/configuration rather than a normal Responses-style model field.",
+  "summary": "Streaming speech translation using a Realtime session model.",
+  "description": "Realtime translation uses `wss://.../openai/v1/realtime/translations` and the `POST /v1/realtime/translations/client_secrets` and `/calls` endpoints. The `gpt-realtime-translate` model is selected through a WebSocket query parameter or `session.model`, separately from the Responses API.",
   "pm": "TBD",
   "support_status": "not_supported",
   "implementation_status": "tbd",
   "azure_docs": "https://developers.openai.com/api/docs/guides/realtime-translation",
-  "notes": "No BYOM probe is meaningful: the translation model is selected by the realtime translation endpoint/session, not by a top-level `model` field that can carry `{connection}/{deployment}`. Source: https://learn.microsoft.com/azure/foundry/openai/how-to/realtime-audio.",
+  "notes": "No successful BYOM call has been recorded. The documented translation session API does not describe `{connection}/{deployment}` routing for its model field. This status is based on the API contract, not a captured server rejection.\n\nSource: https://learn.microsoft.com/azure/foundry/openai/how-to/realtime-audio.",
   "test_file": "test.py"
 }

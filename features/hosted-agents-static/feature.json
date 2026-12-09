@@ -2,13 +2,13 @@
   "slug": "hosted-agents-static",
   "category": "agents",
   "name": "Hosted Agents \u2014 static gateway",
-  "summary": "Self-provisioned Hosted Agent (code-deployed via remote_build) whose container code BYOM-routes through the static APIM gateway.",
-  "description": "`project.beta.agents.create_version_from_code(...)` can remote-build an Invocations-protocol Hosted Agent whose container calls `responses.create(model='{static-connection}/{deployment}', ...)`. This lets users deploy custom agent code while still routing the model call through a static APIM AI Gateway connection.",
+  "summary": "A Hosted Agent calling a model through a static APIM connection.",
+  "description": "`project.beta.agents.create_version_from_code(...)` builds a Hosted Agent that uses the Invocations protocol. Its container calls `responses.create(model='{static-connection}/{deployment}', ...)`. `test.py` contains this remote-build test; the recorded routing result comes from the predeployed hosted canary.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "preview",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent-code",
-  "notes": "Verified on the wire via the hosted-agent canary's static APIM probe. See `hosted-agents-canary` for the concrete proof and `test.py` for the remote-build variant.\n\nThe canary uses an `azd`-provisioned Foundry Hosted Agent registered by the `azure.ai.agents` extension; Invocations 2.0.0 calls `responses.create(model='{static-apim-conn}/gpt-4o-mini')` from inside the container and returns `ok:true`. This card keeps the inline `remote_build` path, where Foundry builds the container in place from an inline zip without ACR; that path is slower and cold-start-flaky.",
+  "notes": "The hosted canary called `responses.create(model='{static-apim-conn}/gpt-4o-mini')` from its container and returned `ok:true`. It uses Invocations 2.0.0 and was deployed with `azd` through the `azure.ai.agents` extension; see `hosted-agents-canary`.\n\nThe separate `remote_build` test in `test.py` builds from an inline zip without ACR. It is slower and has had intermittent cold-start failures. The canary result confirms routing, not the reliability of that build path.",
   "sample_url": "https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent-code"
 }

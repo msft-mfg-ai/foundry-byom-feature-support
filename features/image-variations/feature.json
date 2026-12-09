@@ -2,12 +2,12 @@
   "slug": "image-variations",
   "category": "endpoints",
   "name": "Image variations",
-  "summary": "POST /v1/images/variations with `model: dall-e-2` — generate variations of an existing image. DALL·E 2 only.",
-  "description": "`POST /v1/images/variations` creates alternate images from an uploaded source image. The OpenAI surface only supported `dall-e-2`, so the user problem was image-to-image variation rather than prompt-only generation.",
+  "summary": "Variations of an uploaded image through the DALL·E 2 variations API.",
+  "description": "`POST /v1/images/variations` creates variations of an uploaded image and only supported `model: dall-e-2`. It is a separate API from prompt-based image generation.",
   "pm": "TBD",
   "support_status": "not_supported",
   "implementation_status": "tbd",
   "azure_docs": "https://developers.openai.com/api/docs/guides/image-generation",
-  "notes": "Cannot be probed: Azure Foundry does not expose `POST /v1/images/variations`, and OpenAI shut down `dall-e-2` on 2026-05-12 with no Azure equivalent; `gpt-image-2` is the replacement image model but does not support variations. Sources: https://platform.openai.com/docs/deprecations and https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models.",
+  "notes": "No BYOM result is available. Foundry does not expose `POST /v1/images/variations`, and OpenAI retired `dall-e-2` on 2026-05-12. The replacement `gpt-image-2` model does not support this variations endpoint.\n\nSources: https://platform.openai.com/docs/deprecations and https://learn.microsoft.com/azure/ai-foundry/openai/concepts/models.",
   "test_file": "test.py"
 }

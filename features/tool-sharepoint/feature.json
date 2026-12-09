@@ -2,13 +2,13 @@
   "slug": "tool-sharepoint",
   "category": "tools",
   "name": "Tool \u2014 SharePoint (OBO)",
-  "summary": "SharepointPreviewTool with OAuth on-behalf-of, attached to a BYOM-routed agent.",
-  "description": "`SharepointPreviewTool` connects a Prompt Agent to SharePoint grounding through a configured connection while the orchestrator model is BYOM-routed. This lets users answer from SharePoint content using a gateway-hosted model.",
+  "summary": "SharePoint retrieval with on-behalf-of authentication from a BYOM Prompt Agent.",
+  "description": "`SharepointPreviewTool` gives a Prompt Agent access to SharePoint content through a configured connection. `test.py` checks retrieval with on-behalf-of (OBO) authentication while the agent's model is routed through APIM.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "ga",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
   "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_sharepoint.py",
-  "notes": "Verified end-to-end with `SharepointPreviewTool` when `SHAREPOINT_CONNECTION_ID` is configured. See `test.py`.\n\nSharePoint Grounding is on the official BYOM-supported tools list. Known limitation preserved: the OBO flow does not work when the agent is published to Teams."
+  "notes": "The SharePoint tool test passed with `SHAREPOINT_CONNECTION_ID` configured. SharePoint Grounding is included in Microsoft's BYOM-supported tool list.\n\nThe OBO flow does not work when the agent is published to Teams."
 }

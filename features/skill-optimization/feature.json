@@ -1,0 +1,13 @@
+{
+  "slug": "skill-optimization",
+  "category": "quality",
+  "name": "Skill optimization from traces",
+  "summary": "Learn reusable skills from recorded conversations; no BYOM exception to the optimization limit is documented.",
+  "description": "Skill optimization analyzes existing agent conversations and feedback, then creates skills or new versions of existing skills. Its request uses `optimization_configuration.type='skill_optimization'`. This is separate from the dataset-driven agent configuration search and does not require the Hosted Agent `load_config()` integration.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/optimize-skills-from-traces",
+  "sample_url": "https://learn.microsoft.com/azure/foundry/agents/how-to/optimize-skills-from-traces?pivots=azd#configure-a-skill-optimization-job",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry using BYOM-generated traces or a gateway-routed optimization model. The [BYOM guide](https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#review-supported-configurations-and-limitations) excludes Agent optimization generally; the skill-learning article does not document an exception. Do not treat trace ingestion as proof of BYOM model routing.\n\nThe service needs project-authorized Application Insights conversations and a deployed optimization model. Optional baseline/candidate evaluation supports prompt and managed targets, not hosted or external targets. Hosted and external consumers can adopt published skill versions instead.\n\nA completed job does not automatically update an agent. Inspect each skill result and its exact published version; only `created` confirms a new version."
+}

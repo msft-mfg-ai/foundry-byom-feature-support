@@ -2,12 +2,12 @@
   "slug": "video-generation",
   "category": "endpoints",
   "name": "Video generation (Sora)",
-  "summary": "POST /v1/videos with `model: sora-2` / `sora-2-pro` — async video generation from a text prompt.",
-  "description": "Sora video generation is the `POST /v1/videos` API surface for creating short videos from a prompt with a top-level `model` such as `sora-2`. It solves async text-to-video generation, with the generated job later polled or delivered by the video service.",
+  "summary": "Asynchronous video generation through the videos API with a gateway-prefixed model.",
+  "description": "`POST /v1/videos` creates a video-generation job with a model such as `sora-2` or `sora-2-pro`. `test.py` supplies a BYOM-prefixed model through the Foundry project endpoint and checks the create request.",
   "pm": "TBD",
   "support_status": "not_supported",
   "implementation_status": "tbd",
   "azure_docs": "https://developers.openai.com/api/docs/guides/video-generation",
-  "notes": "Not supported in this Foundry project: the live BYOM probe reached the video create path and received a 404 with an empty body. See `test.py`.\n\n> videos.create HTTP 404:",
+  "notes": "The video-create request returned 404 with an empty body in this Foundry project. The test did not reach video generation.\n\n> videos.create HTTP 404:",
   "test_file": "test.py"
 }

@@ -1,0 +1,13 @@
+{
+  "slug": "routing-responses-upstream-dynamic",
+  "category": "routing",
+  "name": "Native Responses upstream \u2014 dynamic gateway",
+  "summary": "Check native Responses routing independently from dynamic model discovery.",
+  "description": "Dynamic discovery selects available models through `modelDiscovery`; it does not by itself select the upstream inference protocol. The documented `Use the Responses API for upstream requests` option controls native Responses routing when the connection wizard exposes it.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#configure-the-base-url-correctly",
+  "sample_url": "https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway?tabs=api-management&pivots=foundry-portal#create-a-model-connection",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry with `AI_GATEWAY_CONNECTION_DYNAMIC`. The docs do not guarantee that the Responses option is available for every dynamically discovered model or connection.\n\nThe existing [dynamic Prompt Agent](#prompt-agents-dynamic) result confirms discovery and invocation, not native Responses passthrough. Verification needs both discovery evidence and an APIM capture showing `/openai/v1/responses` with the expected request fields.\n\nKeep this result separate from the [static connection](#routing-responses-upstream-static); selecting one discovery mode does not establish support for the other."
+}

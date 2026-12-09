@@ -2,13 +2,13 @@
   "slug": "agent-evaluators",
   "category": "quality",
   "name": "Agent evaluators (IntentResolution / TaskAdherence / ToolCallAccuracy)",
-  "summary": "azure-ai-evaluation >=1.18.2: agent-quality judge LLM via a `{byo_model, project_endpoint}` model_config.",
-  "description": "The agent-quality evaluators (`IntentResolutionEvaluator`, `TaskAdherenceEvaluator`, `ToolCallAccuracyEvaluator`, `ResponseCompletenessEvaluator`) are prompty-based, like `RelevanceEvaluator`. They accept a `model_config` dict shaped as `{\"byo_model\": \"{connection}/{deployment}\", \"project_endpoint\": \"...\"}`, which routes the judge call through the Foundry project Responses API instead of a native `/openai/deployments/{deployment}/...` URL.",
+  "summary": "Agent-quality scoring with a gateway-routed judge through azure-ai-evaluation.",
+  "description": "`IntentResolutionEvaluator`, `TaskAdherenceEvaluator`, `ToolCallAccuracyEvaluator`, and `ResponseCompletenessEvaluator` accept `model_config={'byo_model': '{connection}/{deployment}', 'project_endpoint': '...'}` in `azure-ai-evaluation>=1.18.2`. The SDK sends judge calls through the Foundry project Responses API instead of constructing a native deployment URL.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "preview",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
-  "notes": "Fixed in `azure-ai-evaluation` 1.18.2, same root cause and fix as `features/evaluations`. Verified live against a public (non-PE) Foundry + APIM AI Gateway pair with `azure-ai-evaluation==1.18.5`:\n\n```python\nmodel_config = {\"byo_model\": f\"{apim_conn}/gpt-5-mini\", \"project_endpoint\": project_endpoint}\nIntentResolutionEvaluator(model_config=model_config)(query=\"...\", response=\"...\")\n# -> {'intent_resolution_result': 'pass', 'intent_resolution_score': 3.0, ...}\n```\n\nThe old `AzureOpenAIModelConfiguration(azure_deployment=\"{conn}/{model}\")` shape is still broken (`400 'API version not supported'`) -- see `features/evaluations/feature.json` for the side-by-side evidence. Set `EVAL_JUDGE_MODEL` to run.",
+  "notes": "Existing live verification with `azure-ai-evaluation==1.18.5` used a public Foundry project and APIM gateway. `IntentResolutionEvaluator(model_config={'byo_model': '{connection}/gpt-5-mini', 'project_endpoint': project_endpoint})` returned `intent_resolution_score: 3.0` and `intent_resolution_result: 'pass'`. See `test.py` for the configured evaluator probes.\n\nThe supported configuration is a plain dictionary containing both `byo_model` and `project_endpoint`. The old `AzureOpenAIModelConfiguration(azure_deployment='{connection}/{deployment}')` path still constructed a native deployment URL and failed:\n\n> 400 'API version not supported'\n\nSee [Evaluations](#evaluations) for the local and cloud judge configurations. Set `EVAL_JUDGE_MODEL` to run. These results do not verify private-network routing.",
   "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/evaluation/azure-ai-evaluation/azure/ai/evaluation/_byo_judge.py"
 }

@@ -1,11 +1,11 @@
 {
   "slug": "byom-incompatible-endpoints",
   "category": "infrastructure",
-  "name": "BYOM-incompatible endpoints (rollup)",
-  "summary": "Endpoints whose model parameter is NOT routed through gateway connections: embeddings, TTS, STT, fine-tuning, batch, realtime (WebSocket).",
-  "description": "Embeddings, text-to-speech, speech-to-text, fine-tuning, Batch, and Realtime WebSocket endpoints use endpoint-specific deployment selection instead of the Foundry Responses BYOM prefix. The user problem is knowing which model-bearing APIs still require a local Azure OpenAI/Foundry deployment instead of an APIM AI Gateway connection.",
+  "name": "Endpoints without BYOM routing",
+  "summary": "Embeddings, speech, fine-tuning, Batch, and Realtime APIs have no documented gateway-prefix route.",
+  "description": "Embeddings, text-to-speech, speech-to-text, fine-tuning, Batch, and Realtime WebSocket APIs select deployments through their own endpoint contracts. They do not have a documented equivalent to the Foundry Responses API's `{connection}/{deployment}` routing.",
   "pm": "TBD",
   "support_status": "not_supported",
   "implementation_status": "tbd",
-  "notes": "Not every endpoint in this rollup has a dedicated Foundry probe yet. See `batch-api` for concrete `/batches` proof and `realtime-transcription` / `realtime-translation` for the Realtime model-slot analysis.\n\nNo documented BYOM route exists for the remaining endpoint-specific deployment slots; split any endpoint into its own card if it gains support."
+  "notes": "Not every endpoint listed here has been tested against Foundry. See `batch-api` for the `/batches` rejection and `realtime-transcription` and `realtime-translation` for the Realtime model fields.\n\nFor the remaining endpoints, the status reflects the lack of a documented BYOM route, not a captured server rejection."
 }
