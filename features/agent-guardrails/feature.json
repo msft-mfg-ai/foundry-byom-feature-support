@@ -1,0 +1,12 @@
+{
+  "slug": "agent-guardrails",
+  "category": "quality",
+  "name": "Foundry agent guardrails",
+  "summary": "Managed agent safety controls are explicitly excluded from connected-model and BYOM support.",
+  "description": "Foundry guardrails apply named controls at user-input, tool-call, tool-response, and output intervention points. Hosted Agents and Copilot-harness Prompt Agents also have specific network-egress controls. These managed controls are separate from policies implemented in APIM or application code.",
+  "pm": "TBD",
+  "support_status": "not_supported",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/guardrails/guardrails-overview",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry with a BYOM agent. The [connected-model limitations](https://learn.microsoft.com/azure/foundry/agents/how-to/connected-models#review-limitations) explicitly list Guardrails among features that do not support connected models or BYOM.\n\nThe guardrails overview describes different availability for content-safety controls and network-egress controls. Do not infer that a particular Hosted Agent egress rule is unsupported merely from the connected-model restriction; it is a separate runtime control with its own prerequisites.\n\nA successful BYOM response, a content-filter policy on the upstream deployment, or an APIM policy does not confirm that Foundry's agent guardrails executed."
+}

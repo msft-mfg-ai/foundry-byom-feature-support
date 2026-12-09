@@ -1,0 +1,14 @@
+{
+  "slug": "knowledge-bases-apim-compatible",
+  "category": "tools",
+  "name": "Foundry IQ \u2014 APIM-compatible retrieval models",
+  "summary": "New Search preview supports APIM model endpoints with a different contract from Foundry connection prefixes.",
+  "description": "Search REST `2026-11-01-preview` accepts `models[].kind='openAICompatible'` and `openAICompatibleParameters` for knowledge-base planning and answer synthesis through APIM. `uri` is the complete operation URL. `modelName` selects Search's protocol and capability profile; Search omits the outbound `model`, so APIM must select the backend deployment. The read-only probe skipped: no compatible test knowledge base is configured, and the available Basic v2 gateway is outside the documented Premium v2 support boundary.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "test_file": "test.py",
+  "azure_docs": "https://learn.microsoft.com/azure/search/search-how-to-configure-azure-openai-api-management",
+  "sample_url": "https://learn.microsoft.com/azure/search/agentic-retrieval-how-to-create-knowledge-base#connect-through-azure-api-management-preview",
+  "notes": "Documentation reviewed on 2026-12-08. This is newly documented APIM support, not support for a Foundry `{connection}/{deployment}` string inside `azureOpenAIParameters`. The [older native-prefix failure](#knowledge-bases) does not test this preview.\n\nOfficial support is limited to APIM Premium v2. The APIM AI gateway feature set, other tiers, and self-hosted/workspace gateways are not officially supported for these Search model calls. The portal does not accept APIM endpoints; use REST or an SDK.\n\nCompatible authentication requires stored write-only headers or a custom Entra application's bare GUID in `managedIdentityAudience`. The Cognitive Services audience is not valid for this compatible mode. Web knowledge sources and `dataExfiltrationProtections=['All']` are excluded. GPT-6 profiles use Responses with stateless tool continuation; the selected endpoint must preserve it.\n\n`test.py` reads a preconfigured test knowledge base, verifies `openAICompatible`, and calls retrieve with low reasoning effort. It requires successful planning activity and retrieved references, not just successful creation or minimal extractive retrieval. Set `AZURE_AI_SEARCH_ENDPOINT`, `KNOWLEDGE_BASE_APIM_NAME`, and `FOUNDRY_IQ_TEST_QUERY`. No existing knowledge-base definition is modified.\n\nPrivate retrieval requires its own supported route from the actual execution host. An indexer's APIM shared private link does not establish a private route for knowledge-base retrieval. End-to-end support in this private environment remains unverified."
+}

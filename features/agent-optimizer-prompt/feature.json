@@ -1,0 +1,13 @@
+{
+  "slug": "agent-optimizer-prompt",
+  "category": "quality",
+  "name": "Agent Optimizer \u2014 Prompt Agents",
+  "summary": "Optimize agent instructions, function descriptions, and model selection; BYOM is explicitly excluded.",
+  "description": "The Foundry portal's `Optimize` workflow evaluates a Prompt Agent version, generates candidate configurations, and compares their scores on a dataset. It can change instructions, function-tool descriptions, and model selection, then promote a candidate to a new agent version.",
+  "pm": "TBD",
+  "support_status": "not_supported",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview",
+  "sample_url": "https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-optimize-prompt-agent",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry with a BYOM agent. The [connected-model limitations](https://learn.microsoft.com/azure/foundry/agents/how-to/connected-models#review-limitations) explicitly list Agent optimization among the features that do not support connected models or BYOM.\n\nThe target agent's model, evaluation model, optimization model, and candidate model deployments are separate choices. The optimizer documentation requires the evaluation and optimization models to be deployed in the project; it does not establish gateway-prefix support for those fields.\n\nThe portal workflow excludes Prompt Agents using the Microsoft Copilot harness. For function-description optimization, it evaluates the descriptions that guide calls, not client-side function execution. Optimization can otherwise invoke real tools, so use isolated test resources and permissions."
+}

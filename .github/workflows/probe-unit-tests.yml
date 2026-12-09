@@ -1,0 +1,32 @@
+name: Probe unit tests
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'features/_quality.py'
+      - 'features/_tests/**'
+      - 'features/conftest.py'
+      - 'features/_shared.py'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/probe-unit-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'features/_quality.py'
+      - 'features/_tests/**'
+      - 'features/conftest.py'
+      - 'features/_shared.py'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/probe-unit-tests.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run pytest features/_tests/test_quality.py -q

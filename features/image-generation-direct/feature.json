@@ -2,12 +2,12 @@
   "slug": "image-generation-direct",
   "category": "endpoints",
   "name": "Image generation \u2014 direct endpoint",
-  "summary": "Direct call to POST /openai/v1/images/generations with a BYOM-prefixed model name.",
-  "description": "`aoai.images.generate(...)` calls the direct `/images/generations` endpoint with a top-level `model` for image creation. The BYOM question is whether that image model slot treats `{connection}/{deployment}` as an APIM route hint or as a literal Foundry deployment name.",
+  "summary": "Direct image generation through Foundry with a gateway-prefixed model name.",
+  "description": "`aoai.images.generate(...)` calls `/images/generations` with a top-level `model`. `test.py` supplies `{connection}/{deployment}` to check whether the endpoint routes image requests through APIM.",
   "pm": "TBD",
   "support_status": "not_supported",
   "implementation_status": "tbd",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/openai/how-to/dall-e",
-  "notes": "BYOM does not work: the direct `/images/generations` endpoint does not parse the `{connection}/{model}` prefix.\n\nServer error verbatim:\n\n> `openai.NotFoundError: Error code: 404` (empty body)\n\nThe endpoint returns 404 with no error body \u2014 the request never matches a Foundry route. Use a standard Foundry image deployment name (no BYOM prefix) for direct image calls."
+  "notes": "The gateway-prefixed request returned 404 with an empty body:\n\n> `openai.NotFoundError: Error code: 404` (empty body)\n\nThe test did not find a working BYOM route for `/images/generations`. Direct image calls require a standard Foundry image deployment name, without the gateway prefix."
 }

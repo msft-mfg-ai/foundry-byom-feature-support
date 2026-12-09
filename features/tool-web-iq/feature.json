@@ -1,12 +1,12 @@
 {
   "slug": "tool-web-iq",
   "category": "tools",
-  "name": "Tool \u2014 Web IQ (1P MCP)",
-  "summary": "Microsoft 1P MCP server: Web IQ (web search/grounding via MCP).",
-  "description": "Web IQ is exposed as an MCP-style tool that can provide web-derived context to a Prompt Agent while the host orchestrator model is BYOM-routed. This covers web intelligence scenarios distinct from Bing Grounding and OpenAI-native web search.",
+  "name": "Tool \u2014 Web IQ (MCP)",
+  "summary": "Web IQ retrieval through MCP on a Prompt Agent with a gateway-routed model.",
+  "description": "Web IQ supplies web context through an MCP tool. `test.py` attaches it to a BYOM Prompt Agent using a project connection for authentication. This is separate from Bing Grounding and OpenAI's built-in web search.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "ga",
   "test_file": "test.py",
-  "notes": "Runs end-to-end when both `WEB_IQ_MCP_URL` and `WEB_IQ_CONNECTION_ID` are wired. As of `azure-ai-projects` 2.x, `MCPTool` no longer accepts a `headers` kwarg; the Foundry Responses API rejects it with:\n\n> invalid_payload: Headers that can include sensitive information are not allowed in the headers property for MCP tools. Use project_connection_id instead.\n\nThe test now passes `project_connection_id` — provision a Foundry Custom-Keys connection that carries the required `x-apikey` header and set `WEB_IQ_CONNECTION_ID` to its resource id.\n\nWeb IQ is not in the official BYOM-supported tools list; only Foundry IQ is listed among the 1P MCP servers. Official list: https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#supported-configurations."
+  "notes": "The test passed with `WEB_IQ_MCP_URL` and `WEB_IQ_CONNECTION_ID` configured. Use a Foundry Custom-Keys connection carrying the required `x-apikey` header, and pass its resource ID through `project_connection_id`.\n\nPassing sensitive headers directly on the MCP tool is rejected:\n\n> invalid_payload: Headers that can include sensitive information are not allowed in the headers property for MCP tools. Use project_connection_id instead.\n\nWeb IQ is not named in Microsoft's BYOM-supported tool list. This status records the tested configuration, not an official support commitment: https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#supported-configurations."
 }

@@ -2,12 +2,12 @@
   "slug": "continuous-agent-evaluation",
   "category": "quality",
   "name": "Continuous agent evaluation",
-  "summary": "Foundry Observability auto-scoring of live agent traces \u2014 does the judge model accept BYOM?",
-  "description": "Continuous evaluation samples production agent traces from Application Insights at a configured rate and scores them with the selected evaluators (task adherence, coherence, groundedness, rubric, safety). Each rule picks its own judge model. BYOM question: can the rule's judge deployment be `{conn}/{model}`, and does the sampled scoring call route through the AI Gateway?",
+  "summary": "Event-driven evaluation after an agent response; BYOM target and judge routing remain unverified.",
+  "description": "`project.evaluation_rules.create_or_update(...)` registers a `ContinuousEvaluationRuleAction` triggered by `RESPONSE_COMPLETED`. Rules select agents, evaluators, and a `max_hourly_runs` limit. Unlike scheduled trace evaluation, this workflow reacts to new responses rather than querying telemetry on a timer.",
   "pm": "TBD",
   "support_status": "not_confirmed",
-  "implementation_status": "preview",
-  "azure_docs": "https://learn.microsoft.com/azure/foundry/observability/how-to/continuous-evaluation-agents",
-  "notes": "Not yet probed against Foundry because the test environment needs Observability setup, trace traffic, and sampler delay. Docs: https://learn.microsoft.com/azure/foundry/observability/how-to/continuous-evaluation-agents.\n\nA useful probe would wire the project to Application Insights, enable continuous evaluation, choose judge models per rule, generate trace traffic, then confirm judge invocations appear in APIM logs with `{connection}/{deployment}` routing intact.",
-  "sample_url": "https://learn.microsoft.com/azure/foundry/observability/how-to/continuous-evaluation-agents"
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/observability/how-to/continuous-scheduled-evaluation",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry with a BYOM agent or judge. The current guide requires `azure-ai-projects>=2.11.0`; the repository remains on 2.3.0.\n\nContinuous rules react to responses produced through Foundry, not external-agent telemetry. For external agents, use scheduled trace evaluation with the correct `otel_agent_id`; see [scheduled evaluation](#scheduled-agent-evaluation).\n\nThe project managed identity needs `Foundry User` at the Foundry resource scope. Configure the evaluator's judge separately from the agent model, check APIM logs for the judge call, and verify numeric results rather than rule creation alone.",
+  "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_continuous_evaluation_rule.py"
 }

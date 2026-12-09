@@ -2,13 +2,13 @@
   "slug": "image-generation-tool",
   "category": "endpoints",
   "name": "Image generation \u2014 agent tool",
-  "summary": "ImageGenTool attached to a Prompt Agent. Tool hardcodes gpt-image-1 and uses the x-ms-oai-image-generation-deployment header.",
-  "description": "Tests whether the orchestrator model on the host agent can be BYOM while the image tool itself routes via the per-account image deployment header. BYOM does not apply to the image model slot.",
+  "summary": "An image-generation tool on a Prompt Agent with a gateway-routed model.",
+  "description": "`ImageGenTool` uses `gpt-image-1` and the `x-ms-oai-image-generation-deployment` header to select an account-level image deployment. `test.py` checks whether the tool can run when the Prompt Agent's model uses BYOM. It does not route the image model itself through the gateway.",
   "pm": "TBD",
   "support_status": "not_supported",
   "implementation_status": "tbd",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/image-generation",
-  "notes": "BYOM does not work: the image generation tool is not in the BYOM-supported tools list.\n\nServer error verbatim:\n\n> The following tools are not supported with BYO model: `image_generation`. Please remove these tools or use a standard model deployment.\n\nSame rejection pattern as `bing_grounding` (see `tool-web-search`). Skips with `::warning::` if `IMAGE_DEPLOYMENT_NAME` is unset.",
+  "notes": "Foundry rejects `image_generation` when the agent uses a BYOM model:\n\n> The following tools are not supported with BYO model: `image_generation`. Please remove these tools or use a standard model deployment.\n\nThis matches the `bing_grounding` rejection in `tool-web-search`. The test requires `IMAGE_DEPLOYMENT_NAME` and skips with a warning when it is unset.",
   "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_image_generation.py"
 }

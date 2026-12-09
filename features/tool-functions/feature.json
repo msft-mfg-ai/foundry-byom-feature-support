@@ -2,13 +2,13 @@
   "slug": "tool-functions",
   "category": "tools",
   "name": "Tool \u2014 Functions (custom)",
-  "summary": "FunctionTool with a client-side Python callable, attached to a BYOM-routed agent.",
-  "description": "`FunctionTool` lets a Prompt Agent declare JSON-schema function calls that the SDK maps to local callables while the orchestrator model is `{connection}/{deployment}`. This enables deterministic app actions or data lookups without routing a separate tool model.",
+  "summary": "Custom function calls from a Prompt Agent with a gateway-routed model.",
+  "description": "`FunctionTool` declares functions through JSON schemas so a Prompt Agent can request application actions or lookups. `test.py` checks function calling with `model='{connection}/{deployment}'`.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "ga",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/function-calling",
-  "notes": "Verified end-to-end with a JSON-schema `FunctionTool` on a BYOM-routed Prompt Agent. See `test.py`.\n\nFunction calling is on the official BYOM-supported tools list.",
+  "notes": "The JSON-schema function-calling test passed on a BYOM Prompt Agent. Function calling is included in Microsoft's BYOM-supported tool list.",
   "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_function_tool.py"
 }

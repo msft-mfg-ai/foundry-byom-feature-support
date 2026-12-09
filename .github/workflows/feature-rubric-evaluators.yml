@@ -9,6 +9,7 @@ on:
     paths:
       - 'features/rubric-evaluators/**'
       - 'features/_shared.py'
+      - 'features/_quality.py'
       - 'pyproject.toml'
       - '.github/workflows/feature-rubric-evaluators.yml'
       - '.github/workflows/_feature-test.yml'

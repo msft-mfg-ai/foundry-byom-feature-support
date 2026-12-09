@@ -1,0 +1,22 @@
+name: Feature - knowledge-bases-apim-compatible
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'features/knowledge-bases-apim-compatible/**'
+      - 'features/conftest.py'
+      - 'pyproject.toml'
+      - '.github/workflows/feature-knowledge-bases-apim-compatible.yml'
+      - '.github/workflows/_feature-test.yml'
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  run:
+    uses: ./.github/workflows/_feature-test.yml
+    with:
+      feature: knowledge-bases-apim-compatible
+    secrets: inherit

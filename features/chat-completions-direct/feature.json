@@ -2,13 +2,13 @@
   "slug": "chat-completions-direct",
   "category": "endpoints",
   "name": "Chat Completions (direct)",
-  "summary": "Plain /openai/v1/chat/completions on the project-scoped OpenAI client, with and without streaming.",
-  "description": "The project's `get_openai_client()` returns an OpenAI client pointed at `{PROJECT_ENDPOINT}/openai/v1/`. Responses API on that client honours BYOM prefixes; Chat Completions does not — the proxy resolves the model name locally on the Foundry account and returns 404 `DeploymentNotFound` before ever reaching the APIM gateway. Covers both `stream=False` and `stream=True`.",
+  "summary": "Chat Completions through the Foundry project endpoint, with and without streaming.",
+  "description": "`project.get_openai_client()` targets `{PROJECT_ENDPOINT}/openai/v1/`. `test.py` calls Chat Completions with a gateway-prefixed model using both `stream=False` and `stream=True`. Unlike the Responses API, Chat Completions looks for a local Foundry deployment and returns `DeploymentNotFound` before reaching APIM.",
   "pm": "TBD",
   "support_status": "not_supported",
   "implementation_status": "tbd",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/ai-foundry/openai/chatgpt-quickstart",
-  "notes": "BYOM does not work on Chat Completions; the same model works through Responses API.\n\nVerified against `gpt-4o-mini` behind `AI_GATEWAY_CONNECTION_STATIC`: `aoai.chat.completions.create(model='{gateway}/gpt-4o-mini', ...)` returns `404 DeploymentNotFound` for streaming and non-streaming.\n\nUse `aoai.responses.create(...)` for BYOM routing.",
+  "notes": "`aoai.chat.completions.create(model='{gateway}/gpt-4o-mini', ...)` failed with and without streaming through `AI_GATEWAY_CONNECTION_STATIC`:\n\n> `404 DeploymentNotFound`\n\nThe same model works through `aoai.responses.create(...)`. Use the Responses API for this BYOM route.",
   "sample_url": "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-projects/samples/inference"
 }

@@ -1,0 +1,23 @@
+name: Feature - rubric-safety-evaluation
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'features/rubric-safety-evaluation/**'
+      - 'features/_quality.py'
+      - 'features/conftest.py'
+      - 'pyproject.toml'
+      - '.github/workflows/feature-rubric-safety-evaluation.yml'
+      - '.github/workflows/_feature-test.yml'
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  run:
+    uses: ./.github/workflows/_feature-test.yml
+    with:
+      feature: rubric-safety-evaluation
+    secrets: inherit

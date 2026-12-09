@@ -1,0 +1,13 @@
+{
+  "slug": "scheduled-agent-evaluation",
+  "category": "quality",
+  "name": "Scheduled agent evaluation",
+  "summary": "Recurring evaluation of recent traces or fresh responses to a fixed dataset.",
+  "description": "`project.evaluation_rules.create_or_update(...)` creates timer-triggered rules with `TraceEvaluationRuleAction` or `DatasetEvaluationRuleAction`. A rule can score recent traces or invoke an agent with fixed queries and score the resulting responses.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/observability/how-to/continuous-scheduled-evaluation",
+  "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_dataset_evaluation_rule.py",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry with a BYOM target or judge. Evaluation rules are separate from a GitHub Actions schedule and from event-driven [continuous evaluation](#continuous-agent-evaluation).\n\nThe current Python guide requires `azure-ai-projects>=2.11.0`. Scheduled dataset evaluation invokes the agent; trace evaluation reads existing telemetry. Both need the appropriate project identity and data access, and AI-assisted evaluators need a judge model.\n\nSchedules provision asynchronously. Wait for provisioning before updates or deletion, and disable or delete test rules to avoid continued calls and charges."
+}

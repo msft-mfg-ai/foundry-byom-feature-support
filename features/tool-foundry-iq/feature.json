@@ -1,13 +1,13 @@
 {
   "slug": "tool-foundry-iq",
   "category": "tools",
-  "name": "Tool \u2014 Foundry IQ (1P MCP)",
-  "summary": "Microsoft 1P MCP server: Foundry IQ. Attached via MCPTool with AgenticIdentity auth.",
-  "description": "Foundry IQ is a first-party MCP server that exposes Microsoft Foundry knowledge, docs, samples, and model catalog content to a Prompt Agent. The host agent uses `{connection}/{deployment}` for its orchestrator model while the MCP tool supplies grounded Foundry context.",
+  "name": "Tool \u2014 Foundry IQ (MCP)",
+  "summary": "A configured MCP endpoint returned text, but Foundry IQ retrieval and BYOM support were not established.",
+  "description": "`MCPTool` connects a BYOM Prompt Agent to a Search knowledge-base endpoint using a configured `RemoteTool` connection. The rewritten `test.py` requires a completed `knowledge_base_retrieve` call and the expected fact from synthetic test content, rather than a non-empty agent reply.",
   "pm": "TBD",
-  "support_status": "supported",
-  "implementation_status": "preview",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
   "test_file": "test.py",
-  "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/foundry-iq-connect",
-  "notes": "Verified end-to-end: a BYOM-routed Prompt Agent attached to the Foundry IQ MCP server (`AgenticIdentity` auth) returns a Foundry-grounded response. See `test.py`.\n\n> Live probe on 2026-07-16 against `ai-foundry-3swd46vd3j22a` with `FOUNDRY_IQ_MCP_URL` configured: `make_mcp_tool(url=FOUNDRY_IQ_MCP_URL, label='foundry_iq', auth='AgenticIdentity')` on a `PromptAgentDefinition(model='{apim-conn}/gpt-4o-mini')`; `invoke_agent(aoai, agent, 'Ask Foundry IQ for one fact...')` returned non-empty `output_text`.\n\nFoundry IQ is on the official BYOM-supported tools list: https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#supported-configurations ('1P MCP servers: Foundry IQ, SharePoint Grounding, Fabric Data Agent')."
+  "azure_docs": "https://learn.microsoft.com/azure/search/search-how-to-configure-azure-openai-api-management",
+  "notes": "Documentation reviewed on 2026-12-09. The primary article documents Foundry IQ model calls through APIM, including knowledge-base retrieval with `kind='openAICompatible'` and `openAICompatibleParameters` in Search `2026-11-01-preview`. Official APIM support is limited to Premium v2; APIM AI gateway features are outside that support boundary.\n\nThe separate [agent-to-IQ MCP setup guide](https://learn.microsoft.com/azure/foundry/agents/how-to/foundry-iq-connect) specifies a Search `/knowledgebases/{name}/mcp` endpoint, a `RemoteTool` connection, and the `knowledge_base_retrieve` tool. A generic Microsoft MCP URL is not a Foundry IQ knowledge-base endpoint. The old GitHub environment had that generic URL and no dedicated IQ connection.\n\nOn 2026-12-08, the retrieval probe skipped because the test configuration lacked `FOUNDRY_IQ_MCP_URL`, `FOUNDRY_IQ_PROJECT_CONNECTION_ID`, `FOUNDRY_IQ_TEST_QUERY`, and `FOUNDRY_IQ_EXPECTED_TEXT`. Missing setup is not a successful retrieval result; support remains unconfirmed here.\n\nThe July probe recorded only a non-empty response, not an asserted retrieval call:\n\n> Live probe on 2026-07-16 against `ai-foundry-3swd46vd3j22a` with `FOUNDRY_IQ_MCP_URL` configured: `make_mcp_tool(url=FOUNDRY_IQ_MCP_URL, label='foundry_iq', auth='AgenticIdentity')` on a `PromptAgentDefinition(model='{apim-conn}/gpt-4o-mini')`; `invoke_agent(aoai, agent, 'Ask Foundry IQ for one fact...')` returned non-empty `output_text`.\n\nThe gateway guide still lists IQ knowledge bases among BYOM exclusions. The newer Search contract is covered by [APIM-compatible KB models](#knowledge-bases-apim-compatible). Agent orchestration through a Foundry connection, MCP retrieval, and Search's own model calls are distinct paths; success in one does not verify the others."
 }

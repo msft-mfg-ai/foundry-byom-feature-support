@@ -1,0 +1,13 @@
+{
+  "slug": "routing-azure-ai-gateway",
+  "category": "routing",
+  "name": "Routing \u2014 Azure AI Gateway aliases",
+  "summary": "Expose Azure AI Gateway aliases as Foundry connected models, separately from traditional APIM connections.",
+  "description": "The Foundry connection wizard can select Azure AI Gateway aliases as connected-model deployments. Agents use `{connection}/{alias}`, such as `central-gateway/approved-chat`, rather than the backend model's identity. This is a separate management flow from the existing `ApiManagement` and `ModelGateway` Bicep connections.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway",
+  "sample_url": "https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway?tabs=ai-gateway&pivots=foundry-portal#create-a-model-connection",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry or private APIM in this repository. The Azure AI Gateway integration is rolling out gradually. Gateway creation alone does not make aliases available to Agent Service; the Foundry integration and project assignment must also be available.\n\nThe docs distinguish gateway management from the Foundry consumer connection. Gateway management uses its portal or `az aigateway`; the documented consumer connection is selected in Foundry.\n\nFor native Responses, select an alias that advertises Responses and verify the generated request URL. Caller-to-gateway authentication and gateway-to-provider authentication remain separate."
+}

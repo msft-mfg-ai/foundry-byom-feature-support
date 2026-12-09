@@ -45,13 +45,13 @@ export const CATEGORY_LABEL: Record<Category, string> = {
 };
 
 export const CATEGORY_DESCRIPTION: Record<Category, string> = {
-  agents: 'Features where the BYOM `{connection}/{deployment}` prefix is passed directly as the model parameter.',
-  endpoints: 'Raw OpenAI-compatible (and adjacent) endpoints exposed by the Foundry account. Some accept the BYOM prefix; many are platform-native and do not.',
-  routing: 'Different connection shapes and upstream providers the gateway can front: APIM vs ModelGateway, OpenAI vs Anthropic vs catalog, static vs dynamic model discovery.',
-  tools: 'Tools that run inside a Prompt Agent. The tool itself has no model parameter — BYOM applies to the host agent\'s orchestrator model.',
-  quality: 'Evaluations and red-teaming pipelines. Some of these take their own judge/target model parameters.',
-  ui: 'Foundry portal experience for BYOM \u2014 connection creation surfaces, playground/model-picker visibility, dynamic deployment listing.',
-  infrastructure: 'Infrastructure prerequisites, publishing surfaces, and rollup status cards.',
+  agents: 'Foundry agent runtimes and their support for gateway-routed models, including explicit BYOM exclusions.',
+  endpoints: 'Direct API calls through Foundry, without an agent. Each card shows whether the endpoint accepts a BYOM model.',
+  routing: 'Gateway connection types, model providers, and static or dynamic model discovery.',
+  tools: 'Tools used by a Prompt Agent whose model is routed through the gateway. The tools do not take a model parameter.',
+  quality: 'Evaluation, simulation, optimization, guardrails, and test datasets. Target, generator, and judge models can have different BYOM limits.',
+  ui: 'Creating connections, selecting models, and listing deployments in the Foundry portal.',
+  infrastructure: 'Private networking requirements, publishing options, and limits shared across features.',
 };
 
 const featuresDir = path.resolve(process.cwd(), '../features');

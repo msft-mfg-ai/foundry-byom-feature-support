@@ -1,0 +1,13 @@
+{
+  "slug": "conversation-simulation",
+  "category": "quality",
+  "name": "Multi-turn conversation simulation",
+  "summary": "A simulated user drives an agent through test scenarios, then conversation evaluators score the interaction.",
+  "description": "The `azure_ai_user_conversation_simulation` evaluation data source uses scenario descriptions, a simulator model, an agent target, and conversation-level evaluators. The simulator model is configured in `model_configuration.model`, separately from the target and judge.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/observability/how-to/cloud-evaluation-simulate-conversations",
+  "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_multiturn_conversation_simulation.py",
+  "notes": "Documentation checked on 2026-12-08. The [connected-model evaluation guide](https://learn.microsoft.com/azure/foundry/observability/how-to/evaluate-admin-connected-models#use-other-evaluation-scenarios) explicitly supports a connected simulator through `model_configuration.model='{connection}/{deployment}'`. It separately excludes synthetic data generation; that exclusion should not be applied to this conversation-simulation contract. Connected cloud evaluation is in preview, can vary by region, and requires Chat Completions.\n\nNot yet tested against Foundry with APIM routing, so support remains unconfirmed here. Verification must distinguish target-agent calls, simulator calls, and judge calls in gateway logs. Success for one does not verify the others.\n\nThe run can persist generated conversations as a versioned dataset. Model Router is supported as an evaluation target, not as the simulator."
+}

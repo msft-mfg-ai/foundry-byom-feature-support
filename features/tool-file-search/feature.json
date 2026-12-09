@@ -2,13 +2,13 @@
   "slug": "tool-file-search",
   "category": "tools",
   "name": "Tool \u2014 File search",
-  "summary": "FileSearchTool with a pre-uploaded vector store, attached to a BYOM-routed agent.",
-  "description": "`FileSearchTool` attaches an existing vector store to a Prompt Agent whose orchestrator model is BYOM-routed. The tool uses platform-managed embeddings, so users route only the answer-generating agent model through APIM AI Gateway.",
+  "summary": "File Search now retrieves an uploaded verification code through a BYOM Prompt Agent.",
+  "description": "`FileSearchTool` searches a vector store using platform-managed embeddings. Only the Prompt Agent's model is routed through APIM. `test.py` uploads a unique synthetic code, requires a completed `file_search_call` and the exact code in the answer, then deletes the test resources.",
   "pm": "TBD",
-  "support_status": "partial",
+  "support_status": "supported",
   "implementation_status": "ga",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search",
   "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_file_search.py",
-  "notes": "`test.py` creates a fresh vector store + file per run, attaches it to a Prompt Agent with a BYOM-prefixed model, invokes it, then deletes both — no environment wiring needed. Vector store creation and file attach succeed, and BYOM chat calls reach APIM as `POST /inference/deployments/gpt-4o-mini/chat/completions` (200). However, invoking the agent that has `FileSearchTool` attached with a BYOM-prefixed model returns:\n\n> Error code: 500 - server_error. Please include the request ID ... in your message.\n\nAPIM shows only the chat-completion turn (200 OK), so the failure is on Foundry's side while assembling the file-search retrieval into the BYOM-routed run. The card previously claimed `supported` — flipping to `partial` until Foundry either fixes the 500 or documents a workaround."
+  "notes": "Verified on 2026-12-08 in West US 3 with `PromptAgentDefinition(model='{connection}/gpt-5.2', tools=[FileSearchTool(...)])`. The response completed with a recorded `file_search_call` and returned the unique code stored only in the uploaded file. The prompt did not contain that code. `tool_choice='required'` ensures the tool is exercised.\n\nThe earlier configuration with `gpt-4o-mini` failed after successful file and vector-store setup:\n\n> Error code: 500 - server_error. Please include the request ID ... in your message.\n\nThe current success uses a different model and a publicly reachable development project and gateway. It does not identify the cause of the earlier failure or revalidate private networking. File indexing and embeddings remain platform-managed rather than BYOM-routed. No preconfigured vector store is required."
 }

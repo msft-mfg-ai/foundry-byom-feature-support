@@ -2,11 +2,11 @@
   "slug": "private-foundry",
   "category": "infrastructure",
   "name": "Private Foundry endpoint",
-  "summary": "Foundry account/project exposed via Private Endpoint (no public network access).",
-  "description": "Azure AI Foundry Private Link makes the project data-plane endpoint resolve to a private IP and disables public network access on the Foundry account. This lets users run BYOM feature probes without exposing Foundry or APIM endpoints publicly.",
+  "summary": "A Foundry project reached through a private endpoint with public access disabled.",
+  "description": "Azure AI Foundry Private Link provides a private IP for the project data-plane endpoint. In this test environment, public network access is disabled and BYOM tests call Foundry from inside the VNet.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "ga",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/how-to/configure-private-link",
-  "notes": "Verified end-to-end by running the matrix from inside the private VNet against a Foundry account with public network access disabled. Docs: https://learn.microsoft.com/azure/foundry/how-to/configure-private-link.\n\nEvery passing feature test in this environment also validates private Foundry reachability."
+  "notes": "Feature tests reached the Foundry project from the private VNet while the account's public network access was disabled. These calls confirm private endpoint reachability; there is no separate test for this entry.\n\nDocumentation: https://learn.microsoft.com/azure/foundry/how-to/configure-private-link."
 }

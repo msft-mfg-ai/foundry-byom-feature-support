@@ -2,13 +2,13 @@
   "slug": "hosted-agents-canary",
   "category": "agents",
   "name": "Hosted Agents \u2014 azd-provisioned canary",
-  "summary": "Long-lived Hosted Agent provisioned by `azd deploy` (via the `azure.ai.agents` extension) whose container code runs a BYOM probe matrix against the APIM AI Gateway from inside Foundry.",
-  "description": "A pre-provisioned Foundry Hosted Agent registered by `azd` with `host: azure.ai.agent` invokes the Responses API from inside its container using `BYOM_MODEL='{connection}/{deployment}'`. This checks that long-lived hosted agents can call APIM-routed models without paying the cold-start cost of building a container during the feature test.",
+  "summary": "A predeployed Hosted Agent that tests gateway-routed models from inside Foundry.",
+  "description": "A Foundry Hosted Agent deployed with `azd` and `host: azure.ai.agent` calls the Responses API from its container using `BYOM_MODEL='{connection}/{deployment}'`. `test.py` invokes the running agent, so the test does not need to build a container on each run.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "preview",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/developer/azure-developer-cli/extensions/azure-ai-foundry-extension",
-  "notes": "Verified end-to-end through the hosted-agent canary after the infra repo has been deployed with `azd deploy`. See `test.py`.\n\n`azd deploy` uses the Azure AI Foundry extension (https://learn.microsoft.com/azure/developer/azure-developer-cli/extensions/azure-ai-foundry-extension) to build and push the container to ACR, register the Hosted Agent version, and export `HOSTED_AGENT_NAME_CANARY`. The agent's `agent.yaml` sets `BYOM_MODEL=${AI_GATEWAY_CONNECTION_STATIC}/${CHAT_MODEL}` and, when configured, `BYOM_MODEL_ANTHROPIC=${AI_GATEWAY_CONNECTION_ANTHROPIC}/${ANTHROPIC_MODEL}`; each JSON sub-probe must return `ok=true`.",
+  "notes": "The hosted canary completed its BYOM checks after deployment with `azd deploy`. Each JSON test result must return `ok=true`.\n\nThe Azure AI Foundry extension builds and pushes the container to ACR, registers the agent version, and exports `HOSTED_AGENT_NAME_CANARY`. In `agent.yaml`, `BYOM_MODEL=${AI_GATEWAY_CONNECTION_STATIC}/${CHAT_MODEL}` selects the static route. The optional Anthropic route uses `BYOM_MODEL_ANTHROPIC=${AI_GATEWAY_CONNECTION_ANTHROPIC}/${ANTHROPIC_MODEL}`.\n\nExtension documentation: https://learn.microsoft.com/azure/developer/azure-developer-cli/extensions/azure-ai-foundry-extension.",
   "sample_url": "https://learn.microsoft.com/azure/developer/azure-developer-cli/extensions/azure-ai-foundry-extension"
 }

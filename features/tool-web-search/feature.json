@@ -2,13 +2,13 @@
   "slug": "tool-web-search",
   "category": "tools",
   "name": "Tool \u2014 Web search (Bing grounding)",
-  "summary": "BingGroundingTool inside a Prompt Agent whose orchestrator model is BYOM-routed.",
-  "description": "Not supported: the Foundry Responses API rejects agents with the bing_grounding tool when the orchestrator model uses the {conn}/{deployment} BYOM prefix. Verified live 2026-07-14 against ai-gateway-pe-testing.",
+  "summary": "Bing Grounding on a Prompt Agent with a gateway-routed model.",
+  "description": "`BingGroundingTool` supplies Bing search results to a Prompt Agent. `test.py` checks the tool with `model='{connection}/{deployment}'`. Foundry rejected this combination in `ai-gateway-pe-testing` on 2026-07-14.",
   "pm": "TBD",
   "support_status": "not_supported",
   "implementation_status": "tbd",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools",
-  "notes": "BYOM does not work with Bing grounding.\n\nServer error verbatim:\n\n> The following tools are not supported with BYO model: bing_grounding. Please remove these tools or use a standard model deployment.\n\nBing grounding is also absent from the docs' BYOM-supported tools list: learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#supported-configurations.",
+  "notes": "Foundry rejects `bing_grounding` when the agent uses a BYOM model:\n\n> The following tools are not supported with BYO model: bing_grounding. Please remove these tools or use a standard model deployment.\n\nBing Grounding is also absent from Microsoft's BYOM-supported tool list: https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#supported-configurations.",
   "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_bing_grounding.py"
 }

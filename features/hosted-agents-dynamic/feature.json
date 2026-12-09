@@ -2,13 +2,13 @@
   "slug": "hosted-agents-dynamic",
   "category": "agents",
   "name": "Hosted Agents \u2014 dynamic gateway",
-  "summary": "Same as hosted-agents-static but routes through the dynamic-discovery APIM connection.",
-  "description": "`project.beta.agents.create_version_from_code(...)` can remote-build an Invocations-protocol Hosted Agent whose container calls `responses.create(model='{dynamic-connection}/{deployment}', ...)`. This exercises dynamic-discovery AI Gateway routing from inside a customer-hosted agent runtime.",
+  "summary": "A Hosted Agent calling a model through a dynamic-discovery APIM connection.",
+  "description": "`project.beta.agents.create_version_from_code(...)` builds a Hosted Agent that uses the Invocations protocol. Its container calls `responses.create(model='{dynamic-connection}/{deployment}', ...)`. `test.py` contains this remote-build test; the recorded routing result comes from the predeployed hosted canary.",
   "pm": "TBD",
   "support_status": "supported",
   "implementation_status": "preview",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent-code",
-  "notes": "Verified on the wire via the hosted-agent canary's dynamic-discovery probe. See `hosted-agents-canary` for the concrete proof and `test.py` for the remote-build variant.\n\nThe canary uses `BYOM_MODEL_DYNAMIC` and reports `responses-openai-dynamic` as `ok:true`. This card keeps the inline `remote_build` path, where Foundry builds the container from an inline zip; that path is slower and cold-start-flaky.",
+  "notes": "The hosted canary used `BYOM_MODEL_DYNAMIC` and returned `ok:true` for `responses-openai-dynamic`; see `hosted-agents-canary`.\n\nThe separate `remote_build` test in `test.py` asks Foundry to build the container from an inline zip. It is slower and has had intermittent cold-start failures. The canary result confirms routing, not the reliability of that build path.",
   "sample_url": "https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent-code"
 }

@@ -21,6 +21,13 @@ function detectRepoUrl(): string {
 
 const features = loadFeatures();
 const repo = detectRepoUrl();
+const lastUpdated = '2026-12-09';
+const lastUpdatedLabel = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(`${lastUpdated}T00:00:00Z`));
 
 const counts = features.reduce(
   (acc, f) => ({ ...acc, [f.support_status]: (acc[f.support_status] || 0) + 1 }),
@@ -51,16 +58,22 @@ for (const f of features) byCategory[f.category].push(f);
         <p class="text-sm font-semibold uppercase tracking-widest text-brand-200">Azure AI Foundry · APIM Gateway</p>
         <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">BYOM Feature Support</h1>
         <p class="mt-4 max-w-2xl text-lg text-brand-100">
-          Live status of <strong class="font-semibold text-white">bring-your-own-model</strong> features when calling models behind an
-          APIM gateway through the Foundry project endpoint. Each card includes a runnable test and a GitHub Actions workflow that
-          validates it against a real environment.
+          What works with <strong class="font-semibold text-white">bring-your-own-model (BYOM)</strong> in Azure AI Foundry
+          through an APIM gateway. Cards describe the tested setup, results, and known limits.
+          Public-environment results do not confirm private-network support.
+          Where a test is available, the card includes its code and workflow. Other cards cite documentation and state what remains untested.
         </p>
         <p class="mt-3 max-w-3xl text-sm text-brand-100/90">
-          <strong class="font-semibold text-white">CI badges track the feature, not the test.</strong>
-          Green means the feature works; red means it doesn't. A red badge on a <span class="rounded bg-rose-500/20 px-1.5 py-0.5 font-medium text-rose-100">not supported</span> card is expected — the workflow deliberately fails on those to match the card status. Check the workflow logs to see whether the documented rejection is still what Foundry returns or whether the behavior has changed.
+          <strong class="font-semibold text-white">Read the card status alongside the workflow result.</strong>
+          Workflows for <span class="rounded bg-rose-500/20 px-1.5 py-0.5 font-medium text-rose-100">not supported</span> features
+          are marked as failed even when the test confirms the expected rejection. Other failures can come from setup or test errors.
+          Check the logs for the result.
+        </p>
+        <p class="mt-3 text-sm text-brand-200">
+          Last updated: <time datetime={lastUpdated}>{lastUpdatedLabel}</time>
         </p>
         <div class="mt-8 flex flex-wrap gap-4 text-sm">
-          <a href="https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway?tabs=api-management&pivots=foundry-portal" class="rounded-lg bg-white px-4 py-2 font-semibold text-brand-900 shadow ring-1 ring-inset ring-white/20 transition hover:bg-brand-50" target="_blank" rel="noopener">📘 BYOM AI Gateway docs →</a>
+          <a href="https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway?tabs=api-management&pivots=foundry-portal" class="rounded-lg bg-white px-4 py-2 font-semibold text-brand-900 shadow ring-1 ring-inset ring-white/20 transition hover:bg-brand-50" target="_blank" rel="noopener">AI Gateway documentation →</a>
           <a href={repo} class="rounded-lg bg-white/10 px-4 py-2 font-medium text-white ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-white/20" target="_blank" rel="noopener">View on GitHub →</a>
           <a href="#features" class="rounded-lg bg-white/10 px-4 py-2 font-medium text-white ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-white/20">Jump to features</a>
         </div>
@@ -71,7 +84,7 @@ for (const f of features) byCategory[f.category].push(f);
       <div class="grid grid-cols-2 gap-3 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-slate-200 sm:grid-cols-5">
         <button type="button" data-filter="all" class="filter-tile is-active rounded-xl bg-slate-50 p-4 text-center transition ring-1 ring-transparent hover:ring-slate-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 data-[active=true]:ring-2 data-[active=true]:ring-slate-400" data-active="true">
           <div class="text-2xl font-bold text-slate-900">{total}</div>
-          <div class="text-xs font-medium uppercase tracking-wide text-slate-500">Tracked</div>
+          <div class="text-xs font-medium uppercase tracking-wide text-slate-500">All features</div>
         </button>
         <button type="button" data-filter="supported" class="filter-tile rounded-xl bg-emerald-50 p-4 text-center transition ring-1 ring-transparent hover:ring-emerald-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 data-[active=true]:ring-2 data-[active=true]:ring-emerald-500">
           <div class="text-2xl font-bold text-emerald-700">{supported}</div>
@@ -96,7 +109,7 @@ for (const f of features) byCategory[f.category].push(f);
     <section id="features" class="mx-auto max-w-6xl px-6 py-16">
       <div class="mb-8 flex items-end justify-between">
         <h2 class="text-2xl font-bold tracking-tight text-slate-900">Features</h2>
-        <p class="text-sm text-slate-500">Click a tile above to filter · click a card to expand it.</p>
+        <p class="text-sm text-slate-500">Select a status to filter. Open a card for details.</p>
       </div>
       <div class="space-y-12">
         {CATEGORY_ORDER.filter((c) => byCategory[c].length > 0).map((cat) => (
@@ -116,8 +129,8 @@ for (const f of features) byCategory[f.category].push(f);
 
     <footer class="border-t border-slate-200 bg-white">
       <div class="mx-auto max-w-6xl px-6 py-8 text-sm text-slate-500">
-        Generated from <code class="rounded bg-slate-100 px-1 py-0.5">features/*/feature.json</code> at build time ·
-        <a href={repo} class="text-brand-700 hover:underline">source</a>
+        Feature data: <code class="rounded bg-slate-100 px-1 py-0.5">features/*/feature.json</code> ·
+        <a href={repo} class="text-brand-700 hover:underline">View source</a>
       </div>
     </footer>
   </main>
@@ -156,7 +169,7 @@ for (const f of features) byCategory[f.category].push(f);
       if (filter === 'all') {
         statusEl.classList.add('hidden');
       } else {
-        statusEl.textContent = `Showing ${visible} “${LABELS[filter] || filter}” feature${visible === 1 ? '' : 's'} — click the tile again to clear.`;
+        statusEl.textContent = `Showing ${visible} “${LABELS[filter] || filter}” feature${visible === 1 ? '' : 's'}. Select “All features” to clear the filter.`;
         statusEl.classList.remove('hidden');
       }
       emptyEl.classList.toggle('hidden', visible !== 0);

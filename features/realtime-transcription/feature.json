@@ -2,12 +2,12 @@
   "slug": "realtime-transcription",
   "category": "endpoints",
   "name": "Realtime transcription sessions",
-  "summary": "Dedicated Realtime WebSocket sessions for streaming transcription only (no assistant response); `model` nested under `session.audio.input.transcription.model` (e.g. `gpt-realtime-whisper`).",
-  "description": "Realtime transcription uses the Foundry OpenAI WebSocket endpoint (`wss://.../openai/v1/realtime`) to stream audio and receive transcripts without an assistant response. The transcription model is `gpt-realtime-whisper`, `gpt-4o-transcribe`, or `gpt-4o-mini-transcribe`, selected in the realtime session rather than as a normal request model.",
+  "summary": "Streaming audio transcription over WebSocket, without an assistant response.",
+  "description": "Realtime transcription sends audio to `wss://.../openai/v1/realtime` and returns transcripts. The session selects a model such as `gpt-realtime-whisper`, `gpt-4o-transcribe`, or `gpt-4o-mini-transcribe`, rather than using a Responses API model field.",
   "pm": "TBD",
   "support_status": "not_supported",
   "implementation_status": "tbd",
   "azure_docs": "https://developers.openai.com/api/docs/guides/realtime-transcription",
-  "notes": "No BYOM probe is meaningful: the transcription model is selected by the deployment in the WebSocket URL or `session.update.audio.input.transcription.model`, not by a top-level `model` field that can carry `{connection}/{deployment}`. Source: https://learn.microsoft.com/azure/foundry/openai/how-to/realtime-audio.",
+  "notes": "No successful BYOM call has been recorded. The documented API selects the deployment in the WebSocket URL or `session.update.audio.input.transcription.model`; it does not document gateway-prefix routing for those fields. This status is based on the API contract, not a captured server rejection.\n\nSource: https://learn.microsoft.com/azure/foundry/openai/how-to/realtime-audio.",
   "test_file": "test.py"
 }

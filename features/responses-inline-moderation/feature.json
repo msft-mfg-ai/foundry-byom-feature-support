@@ -2,12 +2,12 @@
   "slug": "responses-inline-moderation",
   "category": "endpoints",
   "name": "Responses API — Inline moderation",
-  "summary": "Nested `moderation.model` field on POST /v1/responses (and POST /v1/chat/completions) that runs a separate moderation model alongside the main generation.",
-  "description": "Responses inline moderation is OpenAI's nested `moderation` request object for running a separate moderation model, such as `omni-moderation-latest`, alongside the main generation. It solves same-call policy screening; Azure Foundry instead applies its own server-side content filtering layer.",
+  "summary": "A separate moderation model requested alongside response generation.",
+  "description": "The nested `moderation.model` request field selects a moderation model such as `omni-moderation-latest`, separately from the model generating the response. `test.py` checks this field on the Responses API. Foundry's own content filtering is a separate mechanism.",
   "pm": "TBD",
   "support_status": "not_supported",
   "implementation_status": "tbd",
   "azure_docs": "https://developers.openai.com/api/docs/guides/moderation",
-  "notes": "Not supported: the server accepted the request but returned `moderation=None`, so the OpenAI-only moderation model was not honored. See `test.py`.\n\n> responses.create moderation OK: status='completed', moderation=None, output_text='Hi there!'",
+  "notes": "The request completed, but the result contained no moderation output. Accepting the request did not confirm that the selected moderation model ran.\n\n> responses.create moderation OK: status='completed', moderation=None, output_text='Hi there!'",
   "test_file": "test.py"
 }

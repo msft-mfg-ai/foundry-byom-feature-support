@@ -1,0 +1,13 @@
+{
+  "slug": "endpoint-based-evaluators",
+  "category": "quality",
+  "name": "Endpoint-based custom evaluators",
+  "summary": "Run custom scoring on an HTTP service you control, outside Foundry's code-evaluator sandbox.",
+  "description": "An endpoint-based evaluator references a project connection for an external scoring service. Foundry sends each evaluation item as JSON and records the returned score. The recommended `schema_version='0.0.2'` contract supports turn-level and conversation-level inputs.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/endpoint-based-evaluators",
+  "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_endpoint_evaluator.py",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet tested against Foundry with BYOM outputs or a private scoring endpoint. The evaluator connection is not the model's BYOM connection. If the scoring service calls an LLM through APIM, that routing belongs to the service implementation and must be checked separately.\n\nThe preview guide uses `azure-ai-projects>=2.11.0` and `azure-mgmt-cognitiveservices`. The endpoint must accept POST requests, return the evaluator JSON contract, and finish within 120 seconds. It can access external systems, unlike a sandboxed code evaluator.\n\nThe official sample includes Entra authentication. A private endpoint also needs network reachability from the evaluation service, not just from the machine submitting the run."
+}

@@ -58,7 +58,7 @@ const badgeUrl = feature.test_file ? `${repo}/actions/workflows/feature-${featur
         <div class="prose prose-sm prose-slate max-w-none text-slate-700" set:html={descriptionHtml}></div>
         {notesHtml && (
           <div class="prose prose-sm prose-amber max-w-none rounded-lg bg-amber-50 p-3 text-amber-900 ring-1 ring-amber-200 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_ol]:my-2 [&_ul]:my-2 [&_code]:rounded [&_code]:bg-amber-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-amber-900 [&_code]:before:content-none [&_code]:after:content-none">
-            <p class="mb-2 font-semibold text-amber-900">Note</p>
+            <p class="mb-2 font-semibold text-amber-900">Findings and requirements</p>
             <div set:html={notesHtml}></div>
           </div>
         )}
@@ -72,7 +72,7 @@ const badgeUrl = feature.test_file ? `${repo}/actions/workflows/feature-${featur
           <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Links</div>
           <ul class="mt-1 space-y-1">
             {sourceUrl && <li><a class="text-brand-700 hover:underline" href={sourceUrl} target="_blank" rel="noopener">Test source ↗</a></li>}
-            {workflowUrl && <li><a class="text-brand-700 hover:underline" href={workflowUrl} target="_blank" rel="noopener">GitHub Action ↗</a></li>}
+            {workflowUrl && <li><a class="text-brand-700 hover:underline" href={workflowUrl} target="_blank" rel="noopener">Workflow results ↗</a></li>}
             {feature.azure_docs && <li><a class="text-brand-700 hover:underline" href={feature.azure_docs} target="_blank" rel="noopener">Azure docs ↗</a></li>}
             {feature.sample_url && <li><a class="text-brand-700 hover:underline" href={feature.sample_url} target="_blank" rel="noopener">Sample ↗</a></li>}
           </ul>
@@ -84,7 +84,7 @@ const badgeUrl = feature.test_file ? `${repo}/actions/workflows/feature-${featur
       {feature.test_source && sourceUrl && (
         <>
           <div class="mb-2 flex items-center justify-between">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Code sample</h4>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Test code</h4>
             <a href={sourceUrl} class="text-xs text-brand-700 hover:underline" target="_blank" rel="noopener">View on GitHub</a>
           </div>
           <pre class="overflow-x-auto rounded-xl bg-slate-900 p-4 text-xs leading-relaxed text-slate-100 ring-1 ring-slate-800"><code>{feature.test_source}</code></pre>

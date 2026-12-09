@@ -1,0 +1,13 @@
+{
+  "slug": "private-evaluation-networking",
+  "category": "infrastructure",
+  "name": "Private evaluation and data-generation networking",
+  "summary": "Cloud evaluation needs its own network-injection and identity configuration, not just a private Foundry endpoint.",
+  "description": "Foundry cloud evaluation, synthetic data generation, and trace-to-dataset jobs require network injection through subnet delegation in private deployments. A submitting client can reach Foundry while the evaluation service still lacks access to a model, dataset, or private scoring endpoint.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/concepts/evaluation-virtual-network",
+  "sample_url": "https://github.com/microsoft-foundry/foundry-samples/tree/main/infrastructure/infrastructure-setup-bicep/15a-private-network-evaluation-only-setup",
+  "notes": "Documentation reviewed on 2026-12-08. Not yet validated for the newer evaluation workflows in this BYOM environment. The evaluation-only sample documents the required network setup; it is not evidence that a gateway-prefixed judge is supported.\n\nThe project managed identity needs `Foundry User` at the Foundry resource scope. Network injection, capability configuration, approved private endpoints, and private DNS must cover the service-side route. Application Insights access needs its own role assignments.\n\nThe guide lists missing injection, endpoints, or permissions as causes of runs that remain in progress or fail with public-access-disabled errors. Diagnose these independently from BYOM model rejection."
+}

@@ -2,11 +2,11 @@
   "slug": "routing-modelgateway-non-openai",
   "category": "routing",
   "name": "Routing \u2014 ModelGateway, NonOpenAI provider",
-  "summary": "ModelGateway connection (distinct from ApiManagement) fronting an OpenRouter / LiteLLM / DeepSeek backend.",
-  "description": "A `ModelGateway` connection is a BYOM connection category distinct from `ApiManagement`, with `modelDiscovery` and model `format` values such as `OpenAI`, `Anthropic`, `NonOpenAI`, and `Deepseek`. It targets users who want Foundry to route `{connection}/{deployment}` through the ModelGateway connection type instead of APIM.",
+  "summary": "A ModelGateway connection to an OpenRouter, LiteLLM, or DeepSeek backend; not yet confirmed.",
+  "description": "`ModelGateway` is a connection category separate from `ApiManagement`. It has `modelDiscovery` and model `format` values such as `OpenAI`, `Anthropic`, `NonOpenAI`, and `Deepseek`. `test.py` checks `{connection}/{deployment}` routing through this connection type.",
   "pm": "TBD",
   "support_status": "not_confirmed",
   "implementation_status": "tbd",
   "test_file": "test.py",
-  "notes": "Not yet confirmed against Foundry for non-OpenAI ModelGateway routing. Docs for AI Gateway connections: https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway. See `test.py` for the `AI_GATEWAY_CONNECTION_MODELGATEWAY` probe.\n\nTechnical facts preserved: `ModelGateway` supports OAuth2 `client_credentials`, while `ApiManagement` supports AAD/MI; the two routing paths are not interchangeable."
+  "notes": "Non-OpenAI ModelGateway routing has not yet been confirmed against Foundry. Set `AI_GATEWAY_CONNECTION_MODELGATEWAY` to run the test.\n\n`ModelGateway` supports OAuth2 `client_credentials`; `ApiManagement` supports Entra ID and managed identity. The connection types are not interchangeable.\n\nDocumentation: https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway."
 }

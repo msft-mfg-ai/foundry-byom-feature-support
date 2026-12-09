@@ -2,13 +2,13 @@
   "slug": "tool-computer-use",
   "category": "tools",
   "name": "Tool \u2014 Computer use",
-  "summary": "ComputerUseTool with ComputerEnvironment.BROWSER, attached to a BYOM-routed agent.",
-  "description": "`ComputerUseTool` (Browser Automation) lets a Prompt Agent drive a sandboxed browser while the orchestrator model is BYOM-routed. This supports web interaction tasks without adding a separate tool model parameter.",
+  "summary": "Current BYOM documentation explicitly excludes Computer Use; Browser Automation is a different tool.",
+  "description": "`ComputerUseTool`/`ComputerUsePreviewTool` configures computer interaction through a `ComputerEnvironment`. The existing test asks a BYOM Prompt Agent to open a page and return its title. This is not the Playwright-backed [Browser Automation service](#tool-browser-automation).",
   "pm": "TBD",
-  "support_status": "supported",
-  "implementation_status": "preview",
+  "support_status": "not_supported",
+  "implementation_status": "tbd",
   "test_file": "test.py",
   "azure_docs": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/computer-use",
-  "notes": "Verified end-to-end when `COMPUTER_USE_ENVIRONMENT` is configured. Docs: https://learn.microsoft.com/azure/foundry/agents/how-to/tools/computer-use. See `test.py`.\n\nThe feature is called Browser Automation in the official BYOM-supported tools list.",
+  "notes": "Documentation reviewed on 2026-12-08. The [current gateway limitations](https://learn.microsoft.com/azure/foundry/agents/how-to/ai-gateway#review-supported-configurations-and-limitations) explicitly exclude computer use while separately listing Browser Automation as supported. The earlier wording incorrectly treated them as the same tool.\n\nAn earlier run returned a non-empty response with `COMPUTER_USE_ENVIRONMENT` configured. The test only checks response text; it does not assert a computer action or the page title. That result does not override the documented exclusion, and no new service probe was run during this research.",
   "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/agents/tools/sample_agent_computer_use.py"
 }

@@ -1,0 +1,14 @@
+{
+  "slug": "rubric-task-level-evaluation",
+  "category": "quality",
+  "name": "Task-level rubric evaluation",
+  "summary": "Score each dataset row against its own criteria and optional expected output.",
+  "description": "`builtin.task_level_rubric` scores a response or conversation against per-row `rubric_dimensions` and optional `expected` outputs. Unlike a shared quality rubric, each test case can have different success criteria. The judge is selected through `initialization_parameters.deployment_name`.",
+  "pm": "TBD",
+  "support_status": "not_confirmed",
+  "implementation_status": "tbd",
+  "test_file": "test.py",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/task-level-rubric-evaluator",
+  "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/datasets/sample_dataset_generation_job_traces_for_evaluation_with_test_case_rubric.py",
+  "notes": "Probed on 2026-12-08 in West US 3 using the documented `builtin.task_level_rubric` contract and `deployment_name='{connection}/gpt-5.2'`. The run completed, but its evaluator result had `status='error'`, `score=null`, and a nested HTTP 404:\n\n> Workspace not found.\n\nThe probe correctly failed instead of counting job completion as success. A control using unprefixed `gpt-5.2` was blocked during validation:\n\n> Evaluation validation failed: Blocked by organization Azure policy.\n\nNo policy was changed. The evidence does not establish whether the workspace failure is BYOM-specific, so support remains unconfirmed. Quality rubrics and conversation coherence scored successfully in the same project.\n\n`test.py` maps hand-authored per-row criteria and a valid `expected` entry with `annotationId`. Trace-based criterion generation is separate and remains untested. Conversation-level scoring additionally requires a mapped `test_case_description`."
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "conversation-evaluation",
+  "category": "quality",
+  "name": "Conversation-level evaluation",
+  "summary": "Conversation coherence now scores through a BYOM judge; other conversation metrics remain unverified.",
+  "description": "`evals.runs.create(..., extra_body={'evaluation_level': 'conversation'})` evaluates dataset rows containing a full `messages` array. `test.py` checks `builtin.coherence`. The documentation also lists `builtin.task_completion`, `builtin.customer_satisfaction`, `builtin.output_quality`, and `builtin.tool_use_quality`; those metrics have not been tested here.",
+  "pm": "TBD",
+  "support_status": "supported",
+  "implementation_status": "preview",
+  "test_file": "test.py",
+  "azure_docs": "https://learn.microsoft.com/azure/foundry/observability/how-to/cloud-evaluation-conversations",
+  "sample_url": "https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/ai/azure-ai-projects/samples/evaluations/sample_multiturn_conversation_evaluation.py",
+  "notes": "Verified on 2026-12-08 in West US 3. `test.py` submitted a synthetic four-message conversation to `builtin.coherence`, with `initialization_parameters.deployment_name='{connection}/gpt-5.2'` and `evaluation_level='conversation'`. The completed run returned a coherence score of `5.0`.\n\nThe current [connected-model judge guide](https://learn.microsoft.com/azure/foundry/observability/how-to/evaluate-admin-connected-models#use-a-connected-model-as-an-evaluator-judge-model) and conversation documentation use `initialization_parameters.model` for built-in coherence. The SDK sample and this successful probe use `deployment_name`. These are distinct examples, not evidence that every evaluator accepts both fields. Quality rubrics explicitly document `deployment_name`.\n\nThis result verifies conversation coherence with a BYOM judge, not every metric listed in the overview. Connected cloud evaluation is documented as preview, region-dependent, and requires a Chat Completions deployment. The probe requires a numeric score and deletes the evaluation afterward. The reused environment is publicly reachable; the original private evaluation topology remains unverified."
+}
